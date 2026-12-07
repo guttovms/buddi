@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Buddi — quotes for service businesses
 
-## Getting Started
+A SaaS for small service businesses to build and send quotes in minutes. The owner registers their services and clients, assembles a quote, and shares a public link where the client can review, print and approve it. A paid Pro plan is sold through PIX checkout.
 
-First, run the development server:
+## Features
+
+- Email sign-up and login (Supabase Auth)
+- Clients and services catalog
+- Quotes with line items, editing and status tracking (approval date recorded when the client approves)
+- Public quote page with approve and print buttons, plus a PDF endpoint
+- Branding: business logo upload and brand color
+- Pro plan checkout via AbacatePay (PIX) with a webhook that activates the plan
+- Row Level Security on every table, so each business only sees its own data
+
+## Stack
+
+- **Next.js 16** (App Router, Server Actions, Route Handlers) · **React 19** · **TypeScript**
+- **Supabase**: Postgres, Auth, Storage, SQL migrations in `supabase/migrations`
+- **Tailwind CSS 4**
+- **AbacatePay** SDK for payments
+- **Vitest**: 110 unit tests for services, server actions and utilities
+
+## Running locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.local.example .env.local   # fill in Supabase and AbacatePay keys
+npm run dev                        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Apply the migrations in `supabase/migrations` to your Supabase project before the first run.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm test               # unit tests (no external services needed)
+npm run test:coverage
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/app/(marketing)    landing page
+src/app/(auth)         login, sign-up, auth callback
+src/app/(dashboard)    clients, services, quotes, settings
+src/app/orcamento/[id] public quote page
+src/app/api            checkout, quote PDF, payment webhook
+src/lib/services       data access layer (tested)
+supabase/migrations    database schema, storage and RLS
+```
