@@ -54,6 +54,6 @@ These functions follow the same contract:
 
 ## Traps
 
-- The project is not installed as a package (`package = false`), and `buddi/` stays at the root on purpose. macOS hides files inside `.venv` when the repository is in a synced folder, and Python skips hidden `.pth` files, which breaks editable installs.
+- The project is not installed as a package (`package = false`), and `buddi/` stays at the root on purpose. On the Mac used for development, files inside `.venv` get the hidden flag seconds after they are created, and Python skips hidden `.pth` files, so an editable install stops importing.
 - Python stays on 3.14 while `onnxruntime`, needed for local transcription, has no build for 3.15.
 - Nothing limits password attempts yet. That is required before this goes on the internet.
