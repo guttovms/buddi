@@ -6,19 +6,13 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict
 
 from buddi.core.speech import Claim
+from buddi.reading import Offer
 
 HERE = Path(__file__).parent
 
 
 class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
-
-
-class Service(Strict):
-    code: str
-    name: str
-    unit: str
-    description: str
 
 
 class Expected(Strict):
@@ -47,6 +41,6 @@ def load_cases() -> list[Case]:
     return [Case.model_validate_json(path.read_text()) for path in sorted((HERE / "cases").glob("*.json"))]
 
 
-def load_catalog(name: str) -> dict[str, Service]:
+def load_catalog(name: str) -> dict[str, Offer]:
     services = json.loads((HERE / "catalogs" / f"{name}.json").read_text())
-    return {service["code"]: Service.model_validate(service) for service in services}
+    return {service.pop("code"): Offer(**service) for service in services}

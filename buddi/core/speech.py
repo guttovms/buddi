@@ -29,14 +29,14 @@ def check(speech: str, services: Collection[str], claim: Claim) -> Doubt | None:
     quote = _plain(claim.quote)
     if not quote or quote not in _plain(speech):
         return Doubt.NOT_SAID
+    if claim.service is not None and claim.service not in services:
+        return Doubt.UNKNOWN_SERVICE
+    if claim.quantity is not None and claim.quantity not in numbers_in(claim.quote):
+        return Doubt.OTHER_QUANTITY
     if claim.service is None:
         return Doubt.NOT_IN_CATALOG
-    if claim.service not in services:
-        return Doubt.UNKNOWN_SERVICE
     if claim.quantity is None:
         return Doubt.NO_QUANTITY
-    if claim.quantity not in numbers_in(claim.quote):
-        return Doubt.OTHER_QUANTITY
     return None
 
 

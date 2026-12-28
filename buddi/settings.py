@@ -1,3 +1,6 @@
+from typing import Literal
+
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -7,3 +10,6 @@ class Settings(BaseSettings):
     database_url: str
     public_url: str
     port: int = 8000
+    llm_provider: Literal["plan", "api"] = "plan"
+    llm_model: Literal["sonnet", "haiku"] = "sonnet"
+    anthropic_api_key: SecretStr | None = None

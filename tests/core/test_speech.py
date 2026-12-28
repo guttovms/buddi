@@ -55,6 +55,7 @@ SPEECH = "Pintura de parede, oitenta  metros.\nE trocar a fechadura."
         (Claim("S1", Decimal(80), " "), Doubt.NOT_SAID),
         (Claim("S9", Decimal(80), "oitenta metros"), Doubt.UNKNOWN_SERVICE),
         (Claim(None, None, "trocar a fechadura"), Doubt.NOT_IN_CATALOG),
+        (Claim(None, Decimal(1), "trocar a fechadura"), Doubt.OTHER_QUANTITY),
         (Claim("S1", None, "Pintura de parede"), Doubt.NO_QUANTITY),
         (Claim("S1", Decimal(90), "Pintura de parede, oitenta metros"), Doubt.OTHER_QUANTITY),
         (Claim("S1", Decimal(80), "Pintura de parede"), Doubt.OTHER_QUANTITY),
