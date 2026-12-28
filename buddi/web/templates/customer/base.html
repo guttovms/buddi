@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Orçamento de {{ view.business_name }}{% endblock %}
+{% block body %}
+<body>
+<main class="customer">
+	<div class="business">
+		{% if view.has_logo %}<img class="logo" src="/o/{{ code }}/logo" alt="">{% endif %}
+		<small>{{ view.business_name }}{% if view.business_city %}, {{ view.business_city }}{% endif %}</small>
+	</div>
+	{% block content %}{% endblock %}
+</main>
+</body>
+{% endblock %}

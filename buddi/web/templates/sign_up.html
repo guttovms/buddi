@@ -1,0 +1,13 @@
+{% extends "single.html" %}
+{% block title %}Criar conta no Buddi{% endblock %}
+{% block content %}
+<h1>Criar conta</h1>
+{{ ui.problems_notice(problems) }}
+<form class="card" method="post" novalidate>
+	{{ ui.field("business_name", "Nome do negócio", form.business_name, problems.business_name, autocomplete="organization", maxlength=120, required=True, hint="É o nome que seu cliente vê no orçamento.") }}
+	{{ ui.field("email", "E-mail", form.email, problems.email, type="email", autocomplete="username", required=True) }}
+	{{ ui.field("password", "Senha", "", problems.password, type="password", autocomplete="new-password", minlength=10, maxlength=200, required=True, hint="Ao menos 10 caracteres.") }}
+	<button class="button primary">Criar conta</button>
+</form>
+<p class="muted">Já tem conta? <a href="/entrar">Entrar</a></p>
+{% endblock %}

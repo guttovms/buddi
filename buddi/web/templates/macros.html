@@ -1,0 +1,37 @@
+{% macro icon(name) %}
+<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#{{ name }}"/></svg>
+{%- endmacro %}
+
+{% macro mark() %}
+<svg class="mark" viewBox="0 0 26 26" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>
+{%- endmacro %}
+
+{% macro field(name, label, value="", problem=None, rows=0, hint=None) %}
+{% set about = [name ~ "-hint" if hint, name ~ "-problem" if problem]|select|join(" ") %}
+<div class="field">
+	<label for="{{ name }}">{{ label }}</label>
+	{% if rows %}
+	<textarea id="{{ name }}" name="{{ name }}" rows="{{ rows }}"{% if problem %} aria-invalid="true"{% endif %}{% if about %} aria-describedby="{{ about }}"{% endif %}{{ kwargs|xmlattr }}>{{ value }}</textarea>
+	{% else %}
+	<input id="{{ name }}" name="{{ name }}" value="{{ value }}"{% if problem %} aria-invalid="true"{% endif %}{% if about %} aria-describedby="{{ about }}"{% endif %}{{ kwargs|xmlattr }}>
+	{% endif %}
+	{% if hint %}<small id="{{ name }}-hint">{{ hint }}</small>{% endif %}
+	{% if problem %}<p class="problem" id="{{ name }}-problem">{{ problem }}</p>{% endif %}
+</div>
+{% endmacro %}
+
+{% set labels = {
+	Situation.DRAFT: ("Rascunho", "Rascunhos", "pencil"),
+	Situation.SENT: ("Esperando resposta", "Esperando resposta", "clock"),
+	Situation.EXPIRED: ("Vencido", "Vencidos", "calendar-x"),
+	Situation.APPROVED: ("Aprovado", "Aprovados", "circle-check"),
+	Situation.DECLINED: ("Recusado", "Recusados", "circle-x"),
+} %}
+
+{% macro pill(situation) %}
+<span class="pill{% if situation == Situation.EXPIRED %} attention{% endif %}">{{ icon(labels[situation][2]) }} {{ labels[situation][0] }}</span>
+{%- endmacro %}
+
+{% macro problems_notice(problems) %}
+{% if problems %}<p class="notice" role="alert">Nada foi salvo. Corrija {{ "o campo marcado" if problems|length == 1 else "os campos marcados" }}.</p>{% endif %}
+{% endmacro %}

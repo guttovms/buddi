@@ -1,0 +1,23 @@
+{% extends "panel.html" %}
+{% set menu = "customers" %}
+{% block heading %}Clientes{% endblock %}
+{% block beside %}<a class="button primary push" href="/clientes/novo">{{ ui.icon("plus") }} Novo cliente</a>{% endblock %}
+{% block content %}
+<div class="card table">
+	{% if customers %}
+	<table class="two">
+		<thead><tr><th>Cliente</th><th class="end">Telefone</th></tr></thead>
+		<tbody>
+			{% for customer in customers %}
+			<tr>
+				<td><a href="/clientes/{{ customer.id }}">{{ customer.name }}</a>{% if customer.address %}<small>{{ customer.address }}</small>{% endif %}</td>
+				<td class="end">{{ customer.phone or "sem telefone" }}</td>
+			</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+	{% else %}
+	<p class="empty">Nenhum cliente ainda. Você também pode cadastrar um enquanto monta o orçamento.</p>
+	{% endif %}
+</div>
+{% endblock %}

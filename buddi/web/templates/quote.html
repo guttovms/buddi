@@ -1,0 +1,82 @@
+{% extends "panel.html" %}
+{% from "items.html" import items_table %}
+{% set menu = situation %}
+{% set old = shown.number != quote.version %}
+{% block back %}<a class="back" href="/orcamentos">{{ ui.icon("arrow-left") }} Orçamentos</a>{% endblock %}
+{% block heading %}Orçamento {{ quote.number }}{% endblock %}
+{% block beside %}{{ ui.pill(situation) }}{% endblock %}
+{% block content %}
+<dl class="card numbers">
+	<div><dt>Total</dt><dd>{{ shown.total|money }}</dd></div>
+	<div><dt>Cliente</dt><dd>{{ quote.customer.name }}</dd></div>
+	<div><dt>Validade</dt><dd>{% if shown.expires_at %}até {{ shown.expires_at|last_day }}{% else %}{{ shown.valid_days }} dia{{ "s" if shown.valid_days > 1 }}{% endif %}</dd></div>
+	<div><dt>Versão</dt><dd>{{ shown.number }}{% if old %} de {{ quote.version }}{% endif %}</dd></div>
+</dl>
+{% if old %}<p class="notice">Você está vendo uma versão antiga. <a href="/orcamentos/{{ quote.id }}">Ver a atual</a></p>{% endif %}
+<div class="columns">
+	<section class="card stack side">
+		{% if situation == Situation.DRAFT %}
+		<h2>{{ "Próximo passo" if quote.version == 1 else "Terminar a revisão" }}</h2>
+		{% if shown["items"] %}
+		<form method="post" action="/orcamentos/{{ quote.id }}/enviar"><button class="button primary">{{ ui.icon("link") }} {{ "Gerar link" if quote.version == 1 else "Atualizar o link" }}</button></form>
+		<p class="muted"><small>{% if quote.version == 1 %}O cliente aprova por esse link. Depois disso, mudar algo abre uma versão nova.{% else %}O cliente usa o mesmo link de antes. Até lá, ele não vê os valores.{% endif %}</small></p>
+		{% else %}
+		<p class="reason">Adicione ao menos um item para gerar o link.</p>
+		{% endif %}
+		<a class="button" href="/orcamentos/{{ quote.id }}/editar">{{ ui.icon("pencil") }} Editar</a>
+		{% if quote.version == 1 %}<form method="post" action="/orcamentos/{{ quote.id }}/apagar"><button class="button quiet">{{ ui.icon("trash") }} Apagar rascunho</button></form>{% endif %}
+		{% else %}
+		{% if situation == Situation.SENT %}
+		<h2>Enviar ao cliente</h2>
+		<a class="button primary" href="{{ whatsapp }}" target="_blank" rel="noopener">{{ ui.icon("message") }} Abrir no WhatsApp</a>
+		<div class="field">
+			<label for="link">Link do orçamento</label>
+			<input id="link" value="{{ link }}" readonly>
+		</div>
+		<button class="button" type="button" data-copy="link" hidden>{{ ui.icon("copy") }} <span>Copiar link</span></button>
+		{% else %}
+		<h2>{{ {Situation.APPROVED: "O cliente aprovou", Situation.DECLINED: "O cliente recusou", Situation.EXPIRED: "O prazo passou"}[situation] }}</h2>
+		{% if situation == Situation.EXPIRED %}<p class="reason">O cliente não consegue mais aprovar. Revise para abrir um prazo novo.</p>{% endif %}
+		{% endif %}
+		<a class="button" href="{{ link }}" target="_blank" rel="noopener">{{ ui.icon("eye") }} Ver como o cliente</a>
+		<form method="post" action="/orcamentos/{{ quote.id }}/revisar">
+			<input type="hidden" name="seen" value="{{ quote.status }}">
+			<button class="button{% if situation == Situation.EXPIRED %} primary{% endif %}">{{ ui.icon("pencil") }} Revisar</button>
+		</form>
+		<p class="muted"><small>Revisar abre uma versão nova{% if situation == Situation.APPROVED %}, e o cliente precisa aprovar de novo{% endif %}. A atual fica guardada.</small></p>
+		{% endif %}
+	</section>
+	<div class="stack">
+		<section class="card table">
+			{% if shown["items"] %}{{ items_table(shown) }}{% else %}<p class="empty">Nenhum item ainda.</p>{% endif %}
+		</section>
+		{% if shown.payment_terms or shown.notes %}
+		<section class="card">
+			<h2>Condições</h2>
+			<dl class="facts">
+				{% if shown.payment_terms %}<dt>Pagamento</dt><dd class="lines">{{ shown.payment_terms }}</dd>{% endif %}
+				{% if shown.notes %}<dt>Observações</dt><dd class="lines">{{ shown.notes }}</dd>{% endif %}
+			</dl>
+		</section>
+		{% endif %}
+		<section class="card">
+			<h2>Histórico</h2>
+			<ol class="timeline">
+				{% for event in quote.events %}
+				<li>
+					<div>
+						{%- if event.before is none %}Rascunho criado
+						{%- elif event.after == "sent" %}Link gerado{% if event.version > 1 %} para a versão {{ event.version }}{% endif %}
+						{%- elif event.after == "approved" %}Aprovado
+						{%- elif event.after == "declined" %}Recusado
+						{%- else %}Versão {{ event.version }} aberta{% endif -%}
+						<small>{{ "Cliente" if event.actor == "customer" else "Você" }}{% if event.after == "sent" and event.version != shown.number %}, <a href="?versao={{ event.version }}">ver esta versão</a>{% endif %}</small>
+					</div>
+					<time class="muted" datetime="{{ event.at.isoformat() }}">{{ event.at|moment }}</time>
+				</li>
+				{% endfor %}
+			</ol>
+		</section>
+	</div>
+</div>
+{% endblock %}

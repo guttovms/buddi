@@ -1,0 +1,20 @@
+{% extends "panel.html" %}
+{% set menu = "customers" %}
+{% block back %}<a class="back" href="/clientes">{{ ui.icon("arrow-left") }} Clientes</a>{% endblock %}
+{% block heading %}{{ "Editar cliente" if id else "Novo cliente" }}{% endblock %}
+{% block content %}
+{{ ui.problems_notice(problems) }}
+{% if in_use %}<p class="notice" role="alert">Este cliente tem orçamentos e por isso não pode ser apagado.</p>{% endif %}
+<form class="card stack narrow" id="main" method="post" novalidate>
+	{{ ui.field("name", "Nome", form.name, problems.name, maxlength=120, required=True) }}
+	<div class="pair">
+		{{ ui.field("phone", "Telefone", form.phone, problems.phone, type="tel", maxlength=120, hint="Com DDD, para abrir a conversa no WhatsApp.") }}
+		{{ ui.field("email", "E-mail", form.email, problems.email, type="email", maxlength=120) }}
+	</div>
+	{{ ui.field("address", "Endereço", form.address, problems.address, rows=2, maxlength=2000) }}
+</form>
+<div class="row narrow">
+	{% if id %}<form method="post" action="/clientes/{{ id }}/apagar"><button class="button quiet">{{ ui.icon("trash") }} Apagar</button></form>{% endif %}
+	<button class="button primary push" form="main">Salvar</button>
+</div>
+{% endblock %}
