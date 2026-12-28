@@ -35,7 +35,7 @@ O botão de compartilhar abre o WhatsApp com o texto pronto. Quem envia é o pre
 
 - Python 3.14 e FastAPI, em uma só aplicação, com `uv`.
 - PostgreSQL 18, com SQLAlchemy e migrações em Alembic.
-- Telas em Jinja, geradas no servidor. JavaScript só para gravar áudio e trocar o tema.
+- Telas em Jinja, geradas no servidor. JavaScript só para o que o navegador não faz sem ele: gravar áudio, trocar o tema, copiar o link e imprimir.
 - Transcrição com `faster-whisper`, na própria máquina.
 - LLM por plano ou por API, como no Contesta: `LLM_PROVIDER=plan` (padrão) ou `api`, e `LLM_MODEL=sonnet` (padrão) ou `haiku`.
 - Testes com pytest e Testcontainers. Ruff e mypy estrito. GitHub Actions no CI.
