@@ -1,0 +1,1389 @@
+{
+  "model": "claude-sonnet-5-6",
+  "commit": "ba32578",
+  "rounds": [
+    {
+      "direct-03": {
+        "ms": 2820,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "45.0",
+            "quote": "assentar 45 metros de porcelanato"
+          },
+          {
+            "service": "S7",
+            "quantity": "28.0",
+            "quote": "colocar 28 metros de rodapé"
+          }
+        ],
+        "error": null
+      },
+      "direct-04": {
+        "ms": 3266,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "3.0",
+            "quote": "sofá de 3 lugares"
+          },
+          {
+            "service": "S3",
+            "quantity": "2.0",
+            "quote": "2 colchões de casal"
+          }
+        ],
+        "error": null
+      },
+      "direct-05": {
+        "ms": 3130,
+        "items": [
+          {
+            "service": "S4",
+            "quantity": "4.0",
+            "quote": "4 portas pra pintar"
+          },
+          {
+            "service": "S2",
+            "quantity": "22.0",
+            "quote": "22 metros de teto"
+          }
+        ],
+        "error": null
+      },
+      "direct-06": {
+        "ms": 2733,
+        "items": [
+          {
+            "service": "S5",
+            "quantity": "3.0",
+            "quote": "Troca de 3 disjuntores"
+          },
+          {
+            "service": "S4",
+            "quantity": "1.0",
+            "quote": "instalação de 1 chuveiro"
+          },
+          {
+            "service": "S6",
+            "quantity": "15.0",
+            "quote": "15 metros de fio passando pelo conduíte"
+          }
+        ],
+        "error": null
+      },
+      "direct-07": {
+        "ms": 2478,
+        "items": [
+          {
+            "service": "S8",
+            "quantity": "12.0",
+            "quote": "demolir 12 metros de azulejo"
+          },
+          {
+            "service": "S4",
+            "quantity": "12.0",
+            "quote": "rebocar 12 metros"
+          },
+          {
+            "service": "S2",
+            "quantity": "12.0",
+            "quote": "assentar 12 metros de azulejo novo"
+          }
+        ],
+        "error": null
+      },
+      "direct-08": {
+        "ms": 2545,
+        "items": [
+          {
+            "service": "S5",
+            "quantity": "70.0",
+            "quote": "limpeza pós-obra num apartamento de 70 metros"
+          },
+          {
+            "service": "S6",
+            "quantity": "18.0",
+            "quote": "18 metros de vidro"
+          }
+        ],
+        "error": null
+      },
+      "direct-09": {
+        "ms": 2675,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "30.0",
+            "quote": "Parede são 30 metros na sala"
+          },
+          {
+            "service": "S1",
+            "quantity": "22.0",
+            "quote": "Parede são 30 metros na sala e 22 no quarto"
+          },
+          {
+            "service": "S5",
+            "quantity": "9.0",
+            "quote": "portão da garagem, 9 metros"
+          }
+        ],
+        "error": null
+      },
+      "direct-10": {
+        "ms": 2291,
+        "items": [
+          {
+            "service": "S8",
+            "quantity": "1.0",
+            "quote": "1 visita técnica"
+          },
+          {
+            "service": "S3",
+            "quantity": "8.0",
+            "quote": "8 spots"
+          }
+        ],
+        "error": null
+      },
+      "hard-03": {
+        "ms": 2314,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "7.0",
+            "quote": "São 5 tomadas... aliás, 5 não, 7"
+          }
+        ],
+        "error": null
+      },
+      "hard-04": {
+        "ms": 2467,
+        "items": [
+          {
+            "service": "S2",
+            "quantity": "2.0",
+            "quote": "Colchão de casal, 2. Quer dizer, são de solteiro, os dois."
+          }
+        ],
+        "error": null
+      },
+      "hard-05": {
+        "ms": 2856,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "48.0",
+            "quote": "parede, 48 metros"
+          },
+          {
+            "service": "S4",
+            "quantity": "4.0",
+            "quote": "portas. Ah, tem a do banheiro também, então são 4"
+          }
+        ],
+        "error": null
+      },
+      "hard-07": {
+        "ms": 2372,
+        "items": [
+          {
+            "service": "S4",
+            "quantity": "2.0",
+            "quote": "Instalar 2 chuveiros"
+          }
+        ],
+        "error": null
+      },
+      "hard-08": {
+        "ms": 2157,
+        "items": [
+          {
+            "service": "S4",
+            "quantity": "25.0",
+            "quote": "Reboco, 25 metros"
+          }
+        ],
+        "error": null
+      },
+      "hard-09": {
+        "ms": 2603,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "2.0",
+            "quote": "Sofá de 2 lugares"
+          }
+        ],
+        "error": null
+      },
+      "hard-10": {
+        "ms": 2964,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "50.0",
+            "quote": "50 metros de parede"
+          }
+        ],
+        "error": null
+      },
+      "missing-04": {
+        "ms": 2725,
+        "items": [
+          {
+            "service": "S6",
+            "quantity": null,
+            "quote": "Limpar os vidros da loja"
+          },
+          {
+            "service": "S4",
+            "quantity": null,
+            "quote": "lavar 2 tapetes"
+          }
+        ],
+        "error": null
+      },
+      "missing-05": {
+        "ms": 2666,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "35.0",
+            "quote": "Duas demãos na sala, dá 35 metros de parede"
+          },
+          {
+            "service": null,
+            "quantity": "20.0",
+            "quote": "impermeabilizar a laje, 20 metros"
+          }
+        ],
+        "error": null
+      },
+      "missing-06": {
+        "ms": 2802,
+        "items": [
+          {
+            "service": null,
+            "quantity": "2.0",
+            "quote": "Instalar 2 câmeras"
+          },
+          {
+            "service": "S1",
+            "quantity": "3.0",
+            "quote": "3 tomadas"
+          }
+        ],
+        "error": null
+      },
+      "missing-07": {
+        "ms": 2350,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": null,
+            "quote": "Assentar o piso da cozinha"
+          },
+          {
+            "service": "S9",
+            "quantity": "1.0",
+            "quote": "tirar uma caçamba de entulho"
+          }
+        ],
+        "error": null
+      },
+      "missing-08": {
+        "ms": 3497,
+        "items": [
+          {
+            "service": "S7",
+            "quantity": null,
+            "quote": "Faxina"
+          },
+          {
+            "service": null,
+            "quantity": "4.0",
+            "quote": "higienizar 4 cadeiras"
+          }
+        ],
+        "error": null
+      },
+      "missing-09": {
+        "ms": 2662,
+        "items": [
+          {
+            "service": "S7",
+            "quantity": null,
+            "quote": "proteção dos móveis"
+          },
+          {
+            "service": "S4",
+            "quantity": null,
+            "quote": "as portas, só que ainda não contei quantas"
+          }
+        ],
+        "error": null
+      },
+      "missing-10": {
+        "ms": 2229,
+        "items": [],
+        "error": null
+      },
+      "numbers-03": {
+        "ms": 2501,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "6.0",
+            "quote": "Meia dúzia de tomadas"
+          },
+          {
+            "service": "S3",
+            "quantity": "2.0",
+            "quote": "duas luminárias"
+          }
+        ],
+        "error": null
+      },
+      "numbers-04": {
+        "ms": 2325,
+        "items": [
+          {
+            "service": "S8",
+            "quantity": "3.5",
+            "quote": "três diárias e meia"
+          }
+        ],
+        "error": null
+      },
+      "numbers-05": {
+        "ms": 2891,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "32.7",
+            "quote": "Piso, trinta e dois vírgula sete metros"
+          },
+          {
+            "service": "S7",
+            "quantity": "41.0",
+            "quote": "Rodapé, quarenta e um metros"
+          }
+        ],
+        "error": null
+      },
+      "numbers-06": {
+        "ms": 2532,
+        "items": [
+          {
+            "service": "S4",
+            "quantity": "6.0",
+            "quote": "Um tapete de seis metros quadrados"
+          },
+          {
+            "service": "S7",
+            "quantity": "0.5",
+            "quote": "uma faxina de meia diária"
+          }
+        ],
+        "error": null
+      },
+      "numbers-07": {
+        "ms": 2599,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "1200.0",
+            "quote": "de parede dá mil e duzentos metros"
+          },
+          {
+            "service": "S2",
+            "quantity": "600.0",
+            "quote": "de teto seiscentos"
+          }
+        ],
+        "error": null
+      },
+      "numbers-08": {
+        "ms": 2883,
+        "items": [
+          {
+            "service": "S3",
+            "quantity": "12.0",
+            "quote": "Uma dúzia de spots"
+          },
+          {
+            "service": "S6",
+            "quantity": "100.0",
+            "quote": "cem metros de fio"
+          },
+          {
+            "service": "S7",
+            "quantity": "1.0",
+            "quote": "um ventilador de teto"
+          }
+        ],
+        "error": null
+      },
+      "numbers-09": {
+        "ms": 2611,
+        "items": [
+          {
+            "service": "S5",
+            "quantity": "18.5",
+            "quote": "levantar a parede dos fundos dá dezoito metros e meio"
+          },
+          {
+            "service": "S9",
+            "quantity": "2.0",
+            "quote": "duas caçambas de entulho"
+          }
+        ],
+        "error": null
+      },
+      "numbers-10": {
+        "ms": 2582,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "5.0",
+            "quote": "Sofá de cinco lugares"
+          },
+          {
+            "service": "S2",
+            "quantity": "2.0",
+            "quote": "dois colchões de solteiro"
+          },
+          {
+            "service": "S3",
+            "quantity": "1.0",
+            "quote": "um de casal"
+          }
+        ],
+        "error": null
+      }
+    },
+    {
+      "direct-03": {
+        "ms": 2602,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "45.0",
+            "quote": "assentar 45 metros de porcelanato"
+          },
+          {
+            "service": "S7",
+            "quantity": "28.0",
+            "quote": "colocar 28 metros de rodapé"
+          }
+        ],
+        "error": null
+      },
+      "direct-04": {
+        "ms": 2723,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "3.0",
+            "quote": "sofá de 3 lugares"
+          },
+          {
+            "service": "S3",
+            "quantity": "2.0",
+            "quote": "2 colchões de casal"
+          }
+        ],
+        "error": null
+      },
+      "direct-05": {
+        "ms": 2421,
+        "items": [
+          {
+            "service": "S4",
+            "quantity": "4.0",
+            "quote": "4 portas pra pintar"
+          },
+          {
+            "service": "S2",
+            "quantity": "22.0",
+            "quote": "22 metros de teto"
+          }
+        ],
+        "error": null
+      },
+      "direct-06": {
+        "ms": 2811,
+        "items": [
+          {
+            "service": "S5",
+            "quantity": "3.0",
+            "quote": "Troca de 3 disjuntores"
+          },
+          {
+            "service": "S4",
+            "quantity": "1.0",
+            "quote": "instalação de 1 chuveiro"
+          },
+          {
+            "service": "S6",
+            "quantity": "15.0",
+            "quote": "15 metros de fio passando pelo conduíte"
+          }
+        ],
+        "error": null
+      },
+      "direct-07": {
+        "ms": 2966,
+        "items": [
+          {
+            "service": "S8",
+            "quantity": "12.0",
+            "quote": "demolir 12 metros de azulejo"
+          },
+          {
+            "service": "S4",
+            "quantity": "12.0",
+            "quote": "rebocar 12 metros"
+          },
+          {
+            "service": "S2",
+            "quantity": "12.0",
+            "quote": "assentar 12 metros de azulejo novo"
+          }
+        ],
+        "error": null
+      },
+      "direct-08": {
+        "ms": 2632,
+        "items": [
+          {
+            "service": "S5",
+            "quantity": "70.0",
+            "quote": "limpeza pós-obra num apartamento de 70 metros"
+          },
+          {
+            "service": "S6",
+            "quantity": "18.0",
+            "quote": "18 metros de vidro"
+          }
+        ],
+        "error": null
+      },
+      "direct-09": {
+        "ms": 2463,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "30.0",
+            "quote": "Parede são 30 metros na sala"
+          },
+          {
+            "service": "S1",
+            "quantity": "22.0",
+            "quote": "22 no quarto"
+          },
+          {
+            "service": "S5",
+            "quantity": "9.0",
+            "quote": "portão da garagem, 9 metros"
+          }
+        ],
+        "error": null
+      },
+      "direct-10": {
+        "ms": 2595,
+        "items": [
+          {
+            "service": "S8",
+            "quantity": "1.0",
+            "quote": "1 visita técnica"
+          },
+          {
+            "service": "S3",
+            "quantity": "8.0",
+            "quote": "8 spots"
+          }
+        ],
+        "error": null
+      },
+      "hard-03": {
+        "ms": 2413,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "7.0",
+            "quote": "São 5 tomadas... aliás, 5 não, 7"
+          }
+        ],
+        "error": null
+      },
+      "hard-04": {
+        "ms": 2401,
+        "items": [
+          {
+            "service": "S2",
+            "quantity": "2.0",
+            "quote": "Colchão de casal, 2. Quer dizer, são de solteiro, os dois."
+          }
+        ],
+        "error": null
+      },
+      "hard-05": {
+        "ms": 3504,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "48.0",
+            "quote": "parede, 48 metros"
+          },
+          {
+            "service": "S4",
+            "quantity": "4.0",
+            "quote": "3 portas. Ah, tem a do banheiro também, então são 4"
+          }
+        ],
+        "error": null
+      },
+      "hard-07": {
+        "ms": 2411,
+        "items": [
+          {
+            "service": "S4",
+            "quantity": "2.0",
+            "quote": "Instalar 2 chuveiros"
+          }
+        ],
+        "error": null
+      },
+      "hard-08": {
+        "ms": 2582,
+        "items": [
+          {
+            "service": "S4",
+            "quantity": "25.0",
+            "quote": "Reboco, 25 metros"
+          }
+        ],
+        "error": null
+      },
+      "hard-09": {
+        "ms": 2361,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "2.0",
+            "quote": "Sofá de 2 lugares"
+          }
+        ],
+        "error": null
+      },
+      "hard-10": {
+        "ms": 2716,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "50.0",
+            "quote": "50 metros de parede"
+          }
+        ],
+        "error": null
+      },
+      "missing-04": {
+        "ms": 2220,
+        "items": [
+          {
+            "service": "S6",
+            "quantity": null,
+            "quote": "Limpar os vidros da loja"
+          },
+          {
+            "service": "S4",
+            "quantity": null,
+            "quote": "lavar 2 tapetes"
+          }
+        ],
+        "error": null
+      },
+      "missing-05": {
+        "ms": 2453,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "35.0",
+            "quote": "Duas demãos na sala, dá 35 metros de parede"
+          },
+          {
+            "service": null,
+            "quantity": "20.0",
+            "quote": "impermeabilizar a laje, 20 metros"
+          }
+        ],
+        "error": null
+      },
+      "missing-06": {
+        "ms": 2445,
+        "items": [
+          {
+            "service": null,
+            "quantity": "2.0",
+            "quote": "Instalar 2 câmeras"
+          },
+          {
+            "service": "S1",
+            "quantity": "3.0",
+            "quote": "3 tomadas"
+          }
+        ],
+        "error": null
+      },
+      "missing-07": {
+        "ms": 2908,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": null,
+            "quote": "Assentar o piso da cozinha"
+          },
+          {
+            "service": "S9",
+            "quantity": "1.0",
+            "quote": "tirar uma caçamba de entulho"
+          }
+        ],
+        "error": null
+      },
+      "missing-08": {
+        "ms": 3373,
+        "items": [
+          {
+            "service": "S7",
+            "quantity": null,
+            "quote": "Faxina"
+          },
+          {
+            "service": null,
+            "quantity": "4.0",
+            "quote": "higienizar 4 cadeiras"
+          }
+        ],
+        "error": null
+      },
+      "missing-09": {
+        "ms": 2307,
+        "items": [
+          {
+            "service": "S7",
+            "quantity": null,
+            "quote": "proteção dos móveis"
+          },
+          {
+            "service": "S4",
+            "quantity": null,
+            "quote": "as portas, só que ainda não contei quantas"
+          }
+        ],
+        "error": null
+      },
+      "missing-10": {
+        "ms": 1958,
+        "items": [],
+        "error": null
+      },
+      "numbers-03": {
+        "ms": 2512,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "6.0",
+            "quote": "Meia dúzia de tomadas"
+          },
+          {
+            "service": "S3",
+            "quantity": "2.0",
+            "quote": "duas luminárias"
+          }
+        ],
+        "error": null
+      },
+      "numbers-04": {
+        "ms": 2377,
+        "items": [
+          {
+            "service": "S8",
+            "quantity": "3.5",
+            "quote": "retoque, vou precisar de três diárias e meia"
+          }
+        ],
+        "error": null
+      },
+      "numbers-05": {
+        "ms": 2300,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "32.7",
+            "quote": "Piso, trinta e dois vírgula sete metros"
+          },
+          {
+            "service": "S7",
+            "quantity": "41.0",
+            "quote": "Rodapé, quarenta e um metros"
+          }
+        ],
+        "error": null
+      },
+      "numbers-06": {
+        "ms": 2346,
+        "items": [
+          {
+            "service": "S4",
+            "quantity": "6.0",
+            "quote": "Um tapete de seis metros quadrados"
+          },
+          {
+            "service": "S7",
+            "quantity": "0.5",
+            "quote": "uma faxina de meia diária"
+          }
+        ],
+        "error": null
+      },
+      "numbers-07": {
+        "ms": 2488,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "1200.0",
+            "quote": "parede dá mil e duzentos metros"
+          },
+          {
+            "service": "S2",
+            "quantity": "600.0",
+            "quote": "teto seiscentos"
+          }
+        ],
+        "error": null
+      },
+      "numbers-08": {
+        "ms": 2850,
+        "items": [
+          {
+            "service": "S3",
+            "quantity": "12.0",
+            "quote": "Uma dúzia de spots"
+          },
+          {
+            "service": "S6",
+            "quantity": "100.0",
+            "quote": "cem metros de fio"
+          },
+          {
+            "service": "S7",
+            "quantity": "1.0",
+            "quote": "um ventilador de teto"
+          }
+        ],
+        "error": null
+      },
+      "numbers-09": {
+        "ms": 2475,
+        "items": [
+          {
+            "service": "S5",
+            "quantity": "18.5",
+            "quote": "levantar a parede dos fundos dá dezoito metros e meio"
+          },
+          {
+            "service": "S9",
+            "quantity": "2.0",
+            "quote": "duas caçambas de entulho"
+          }
+        ],
+        "error": null
+      },
+      "numbers-10": {
+        "ms": 2931,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "5.0",
+            "quote": "Sofá de cinco lugares"
+          },
+          {
+            "service": "S2",
+            "quantity": "2.0",
+            "quote": "dois colchões de solteiro"
+          },
+          {
+            "service": "S3",
+            "quantity": "1.0",
+            "quote": "um de casal"
+          }
+        ],
+        "error": null
+      }
+    },
+    {
+      "direct-03": {
+        "ms": 2413,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "45.0",
+            "quote": "assentar 45 metros de porcelanato"
+          },
+          {
+            "service": "S7",
+            "quantity": "28.0",
+            "quote": "colocar 28 metros de rodapé"
+          }
+        ],
+        "error": null
+      },
+      "direct-04": {
+        "ms": 2665,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "3.0",
+            "quote": "sofá de 3 lugares"
+          },
+          {
+            "service": "S3",
+            "quantity": "2.0",
+            "quote": "2 colchões de casal"
+          }
+        ],
+        "error": null
+      },
+      "direct-05": {
+        "ms": 2387,
+        "items": [
+          {
+            "service": "S4",
+            "quantity": "4.0",
+            "quote": "4 portas pra pintar"
+          },
+          {
+            "service": "S2",
+            "quantity": "22.0",
+            "quote": "22 metros de teto"
+          }
+        ],
+        "error": null
+      },
+      "direct-06": {
+        "ms": 2520,
+        "items": [
+          {
+            "service": "S5",
+            "quantity": "3.0",
+            "quote": "Troca de 3 disjuntores"
+          },
+          {
+            "service": "S4",
+            "quantity": "1.0",
+            "quote": "instalação de 1 chuveiro"
+          },
+          {
+            "service": "S6",
+            "quantity": "15.0",
+            "quote": "15 metros de fio passando pelo conduíte"
+          }
+        ],
+        "error": null
+      },
+      "direct-07": {
+        "ms": 2647,
+        "items": [
+          {
+            "service": "S8",
+            "quantity": "12.0",
+            "quote": "demolir 12 metros de azulejo"
+          },
+          {
+            "service": "S4",
+            "quantity": "12.0",
+            "quote": "rebocar 12 metros"
+          },
+          {
+            "service": "S2",
+            "quantity": "12.0",
+            "quote": "assentar 12 metros de azulejo novo"
+          }
+        ],
+        "error": null
+      },
+      "direct-08": {
+        "ms": 2394,
+        "items": [
+          {
+            "service": "S5",
+            "quantity": "70.0",
+            "quote": "limpeza pós-obra num apartamento de 70 metros"
+          },
+          {
+            "service": "S6",
+            "quantity": "18.0",
+            "quote": "18 metros de vidro"
+          }
+        ],
+        "error": null
+      },
+      "direct-09": {
+        "ms": 2684,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "30.0",
+            "quote": "Parede são 30 metros na sala"
+          },
+          {
+            "service": "S1",
+            "quantity": "22.0",
+            "quote": "22 no quarto"
+          },
+          {
+            "service": "S5",
+            "quantity": "9.0",
+            "quote": "portão da garagem, 9 metros"
+          }
+        ],
+        "error": null
+      },
+      "direct-10": {
+        "ms": 2320,
+        "items": [
+          {
+            "service": "S8",
+            "quantity": "1.0",
+            "quote": "1 visita técnica"
+          },
+          {
+            "service": "S3",
+            "quantity": "8.0",
+            "quote": "8 spots"
+          }
+        ],
+        "error": null
+      },
+      "hard-03": {
+        "ms": 2140,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "7.0",
+            "quote": "São 5 tomadas... aliás, 5 não, 7"
+          }
+        ],
+        "error": null
+      },
+      "hard-04": {
+        "ms": 2418,
+        "items": [
+          {
+            "service": "S2",
+            "quantity": "2.0",
+            "quote": "Colchão de casal, 2. Quer dizer, são de solteiro, os dois."
+          }
+        ],
+        "error": null
+      },
+      "hard-05": {
+        "ms": 3233,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "48.0",
+            "quote": "parede, 48 metros"
+          },
+          {
+            "service": "S4",
+            "quantity": "4.0",
+            "quote": "portas. Ah, tem a do banheiro também, então são 4"
+          }
+        ],
+        "error": null
+      },
+      "hard-07": {
+        "ms": 2258,
+        "items": [
+          {
+            "service": "S4",
+            "quantity": "2.0",
+            "quote": "Instalar 2 chuveiros"
+          }
+        ],
+        "error": null
+      },
+      "hard-08": {
+        "ms": 2582,
+        "items": [
+          {
+            "service": "S4",
+            "quantity": "25.0",
+            "quote": "Reboco, 25 metros"
+          }
+        ],
+        "error": null
+      },
+      "hard-09": {
+        "ms": 2746,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "2.0",
+            "quote": "Sofá de 2 lugares"
+          }
+        ],
+        "error": null
+      },
+      "hard-10": {
+        "ms": 2691,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "50.0",
+            "quote": "50 metros de parede"
+          }
+        ],
+        "error": null
+      },
+      "missing-04": {
+        "ms": 2351,
+        "items": [
+          {
+            "service": "S6",
+            "quantity": null,
+            "quote": "Limpar os vidros"
+          },
+          {
+            "service": "S4",
+            "quantity": null,
+            "quote": "lavar 2 tapetes"
+          }
+        ],
+        "error": null
+      },
+      "missing-05": {
+        "ms": 2447,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "35.0",
+            "quote": "Duas demãos na sala, dá 35 metros de parede"
+          },
+          {
+            "service": null,
+            "quantity": "20.0",
+            "quote": "impermeabilizar a laje, 20 metros"
+          }
+        ],
+        "error": null
+      },
+      "missing-06": {
+        "ms": 2297,
+        "items": [
+          {
+            "service": null,
+            "quantity": "2.0",
+            "quote": "Instalar 2 câmeras"
+          },
+          {
+            "service": "S1",
+            "quantity": "3.0",
+            "quote": "3 tomadas"
+          }
+        ],
+        "error": null
+      },
+      "missing-07": {
+        "ms": 2415,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": null,
+            "quote": "Assentar o piso da cozinha"
+          },
+          {
+            "service": "S9",
+            "quantity": "1.0",
+            "quote": "tirar uma caçamba de entulho"
+          }
+        ],
+        "error": null
+      },
+      "missing-08": {
+        "ms": 2789,
+        "items": [
+          {
+            "service": "S7",
+            "quantity": null,
+            "quote": "Faxina"
+          },
+          {
+            "service": null,
+            "quantity": "4.0",
+            "quote": "higienizar 4 cadeiras"
+          }
+        ],
+        "error": null
+      },
+      "missing-09": {
+        "ms": 2246,
+        "items": [
+          {
+            "service": "S7",
+            "quantity": null,
+            "quote": "proteção dos móveis"
+          },
+          {
+            "service": "S4",
+            "quantity": null,
+            "quote": "as portas, só que ainda não contei quantas"
+          }
+        ],
+        "error": null
+      },
+      "missing-10": {
+        "ms": 2048,
+        "items": [],
+        "error": null
+      },
+      "numbers-03": {
+        "ms": 2734,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "6.0",
+            "quote": "Meia dúzia de tomadas"
+          },
+          {
+            "service": "S3",
+            "quantity": "2.0",
+            "quote": "duas luminárias"
+          }
+        ],
+        "error": null
+      },
+      "numbers-04": {
+        "ms": 2482,
+        "items": [
+          {
+            "service": "S8",
+            "quantity": "3.5",
+            "quote": "retoque, vou precisar de três diárias e meia"
+          }
+        ],
+        "error": null
+      },
+      "numbers-05": {
+        "ms": 2374,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "32.7",
+            "quote": "Piso, trinta e dois vírgula sete metros"
+          },
+          {
+            "service": "S7",
+            "quantity": "41.0",
+            "quote": "Rodapé, quarenta e um metros"
+          }
+        ],
+        "error": null
+      },
+      "numbers-06": {
+        "ms": 2330,
+        "items": [
+          {
+            "service": "S4",
+            "quantity": "6.0",
+            "quote": "tapete de seis metros quadrados"
+          },
+          {
+            "service": "S7",
+            "quantity": "0.5",
+            "quote": "faxina de meia diária"
+          }
+        ],
+        "error": null
+      },
+      "numbers-07": {
+        "ms": 2360,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "1200.0",
+            "quote": "de parede dá mil e duzentos metros"
+          },
+          {
+            "service": "S2",
+            "quantity": "600.0",
+            "quote": "de teto seiscentos"
+          }
+        ],
+        "error": null
+      },
+      "numbers-08": {
+        "ms": 2759,
+        "items": [
+          {
+            "service": "S3",
+            "quantity": "12.0",
+            "quote": "Uma dúzia de spots"
+          },
+          {
+            "service": "S6",
+            "quantity": "100.0",
+            "quote": "cem metros de fio"
+          },
+          {
+            "service": "S7",
+            "quantity": "1.0",
+            "quote": "um ventilador de teto"
+          }
+        ],
+        "error": null
+      },
+      "numbers-09": {
+        "ms": 2332,
+        "items": [
+          {
+            "service": "S5",
+            "quantity": "18.5",
+            "quote": "levantar a parede dos fundos dá dezoito metros e meio"
+          },
+          {
+            "service": "S9",
+            "quantity": "2.0",
+            "quote": "duas caçambas de entulho"
+          }
+        ],
+        "error": null
+      },
+      "numbers-10": {
+        "ms": 2567,
+        "items": [
+          {
+            "service": "S1",
+            "quantity": "5.0",
+            "quote": "Sofá de cinco lugares"
+          },
+          {
+            "service": "S2",
+            "quantity": "2.0",
+            "quote": "dois colchões de solteiro"
+          },
+          {
+            "service": "S3",
+            "quantity": "1.0",
+            "quote": "um de casal"
+          }
+        ],
+        "error": null
+      }
+    }
+  ]
+}

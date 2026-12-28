@@ -1,7 +1,8 @@
 from decimal import Decimal
 
-from evals.cases import Case, Expected, load_cases
+from evals.cases import HERE, Case, Expected, load_cases
 from evals.metrics import Result, Score, describe, score, summary
+from evals.report import report
 
 CASES = {case.id: case for case in load_cases()}
 CASE = CASES["direct-01"]  # S1 80, S3 30
@@ -53,3 +54,7 @@ def test_the_report_shows_the_round_that_failed() -> None:
 
     assert "| Speeches fully right | 1 of 1 | 0 of 1 |" in lines
     assert lines[-2:] == ["  - Expected: S1 × 80, S3 × 30", "  - Round 2: S1 × 80"]
+
+
+def test_the_published_report_matches_the_stored_answers() -> None:
+    assert (HERE / "RESULTS.md").read_text() == report()

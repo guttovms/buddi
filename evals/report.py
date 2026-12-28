@@ -18,8 +18,14 @@ service does not exist or the number is not in the passage.
 - `?` means no quantity, and "no service" means that the catalog does not have it. Both wait for a person.
 - The time includes starting Claude Code, with a few speeches at the same time.
 
-The speeches are invented and typed, not recorded. With 30 of them, a difference of a few speeches between \
-two models can be chance.
+## Limits
+
+- The speeches are invented and typed, not recorded, and they were written with the help of Claude, the \
+same family of models that is measured here. Real speech is messier.
+- No mistake in 30 speeches does not mean that there are none: a model that fails in one of every ten \
+speeches would still have about a 4% chance of getting all of them right.
+- The rounds repeat the same speeches. They show how much the answers vary, and they are not 90 speeches.
+- When the check blocks nothing, this measurement says nothing about how much the check helps.
 """
 
 
