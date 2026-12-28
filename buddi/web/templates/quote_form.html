@@ -12,8 +12,19 @@
 {% block heading %}{{ "Editar orçamento " ~ quote.number if quote else "Novo orçamento" }}{% endblock %}
 {% block content %}
 {{ ui.problems_notice(draft.problems) }}
-<form class="columns" method="post" action="{{ action }}" novalidate>
+<form class="columns{% if draft.speech %} spoken{% endif %}" method="post" action="{{ action }}" novalidate>
 	<button class="unseen" name="do" value="save" tabindex="-1">Salvar</button>
+	{% if draft.speech %}
+	<section class="card stack speech">
+		<h2>O que você disse</h2>
+		<input type="hidden" name="speech" value="{{ draft.speech }}">
+		<p class="lines" data-passage="">{{ draft.speech }}</p>
+		{% for index, (before, quote, after) in draft.passages %}
+		<p class="lines" data-passage="{{ index }}" hidden>{{ before }}<mark>{{ quote }}</mark>{{ after }}</p>
+		{% endfor %}
+		<p class="muted"><small>Confira se cada item é mesmo o que você quis dizer. Os preços são os do seu catálogo.</small></p>
+	</section>
+	{% endif %}
 	<div class="stack">
 		<section class="card stack">
 			<h2>Cliente</h2>
@@ -37,8 +48,18 @@
 		<section class="card lines-card" id="itens">
 			<h2>Itens</h2>
 			{% for line in draft.lines %}
-			<fieldset class="line">
+			<fieldset class="line" data-line="{{ loop.index0 }}">
 				<legend class="unseen">Item {{ loop.index }}</legend>
+				{% if draft.speech %}
+				<input type="hidden" name="item_quote" value="{{ line.quote }}">
+				<input type="hidden" name="item_doubt" value="{{ line.doubt }}">
+				{% endif %}
+				{% if line.quote %}
+				<div class="origin">
+					<p class="muted"><small>“{{ line.quote }}”</small></p>
+					{% if line.reason %}<p class="reason">{{ line.reason }}</p>{% endif %}
+				</div>
+				{% endif %}
 				{{ cell(line, loop.index0, "name", "Nome", maxlength=120) }}
 				{{ cell(line, loop.index0, "quantity", "Quantidade", inputmode="decimal") }}
 				{{ cell(line, loop.index0, "unit", "Unidade", maxlength=20) }}

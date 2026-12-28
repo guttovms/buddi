@@ -14,7 +14,9 @@ from buddi import catalog, quotes
 from buddi.catalog import CustomerData
 from buddi.core.brazil import money, number, whatsapp_number
 from buddi.core.money import line_total
+from buddi.core.speech import Doubt
 from buddi.core.status import NotAllowed, Status
+from buddi.drafting import Suggestion, around
 from buddi.errors import NotFound, Reason, Refused
 from buddi.models import Account, Quote
 from buddi.quotes import QuoteData
@@ -26,6 +28,13 @@ router = APIRouter(prefix="/orcamentos")
 
 ITEM_FIELDS = ("name", "description", "unit", "quantity", "unit_price")
 SITUATIONS = {slug: situation for situation, slug in SLUGS.items()}
+DOUBTS = {
+    Doubt.NOT_SAID: "Este trecho não está na sua fala. Confira o item ou remova.",
+    Doubt.UNKNOWN_SERVICE: "Não está no seu catálogo. Complete o item ou remova.",
+    Doubt.NOT_IN_CATALOG: "Não está no seu catálogo. Complete o item ou remova.",
+    Doubt.NO_QUANTITY: "A quantidade não foi dita.",
+    Doubt.OTHER_QUANTITY: "A quantidade encontrada não está neste trecho. Escreva a certa.",
+}
 
 
 @dataclass
@@ -33,6 +42,19 @@ class Line:
     values: dict[str, str]
     problems: Problems = field(default_factory=dict)
     total: int | None = None
+    quote: str = ""
+    doubt: str = ""
+
+    @staticmethod
+    def suggested(item: Suggestion) -> Line:
+        line = _line(item.name, item.description, item.unit, item.unit_price, item.quantity)
+        line.quote, line.doubt = item.quote, item.doubt or ""
+        return line
+
+    @property
+    def reason(self) -> str | None:
+        """Why the item waits for a person. It goes away when nothing is missing."""
+        return DOUBTS[Doubt(self.doubt)] if self.doubt and self.total is None else None
 
     @property
     def blank(self) -> bool:
@@ -43,6 +65,7 @@ class Line:
 class Draft:
     """The quote form as typed, so that it can go back to the page with whatever is wrong in it."""
 
+    speech: str = ""
     customer_id: str = ""
     new_name: str = ""
     new_phone: str = ""
@@ -55,7 +78,11 @@ class Draft:
     @classmethod
     def typed(cls, form: FormData) -> Self:
         columns = [[str(value) for value in form.getlist(f"item_{name}")] for name in ITEM_FIELDS]
-        if len({len(column) for column in columns}) != 1:
+        quotes = [str(value) for value in form.getlist("item_quote")]
+        doubts = [str(value) for value in form.getlist("item_doubt")]
+        if not quotes and not doubts:
+            quotes = doubts = [""] * len(columns[0])
+        if len({len(column) for column in (*columns, quotes, doubts)}) != 1 or set(doubts) - {"", *Doubt}:
             raise HTTPException(400)
 
         def text(name: str) -> str:
@@ -68,7 +95,11 @@ class Draft:
             payment_terms=text("payment_terms"),
             notes=text("notes"),
             valid_days=text("valid_days"),
-            lines=[Line(dict(zip(ITEM_FIELDS, row, strict=True))) for row in zip(*columns, strict=True)],
+            lines=[
+                Line(dict(zip(ITEM_FIELDS, row, strict=True)), quote=quote, doubt=doubt)
+                for *row, quote, doubt in zip(*columns, quotes, doubts, strict=True)
+            ],
+            speech=text("speech"),
         )
 
     @classmethod
@@ -84,6 +115,12 @@ class Draft:
                 for item in current.items
             ],
         )
+
+    @property
+    def passages(self) -> list[tuple[int, tuple[str, str, str]]]:
+        """The speech once for each item, split where the item was found."""
+        found = ((index, around(self.speech, line.quote)) for index, line in enumerate(self.lines))
+        return [(index, parts) for index, parts in found if parts]
 
     @property
     def total(self) -> int:
@@ -124,7 +161,7 @@ def index(
 
 @router.get("/novo")
 def new(request: Request, db: Db, me: Me, now: Now) -> Response:
-    return _form(request, db, me, now, Draft(), None)
+    return form_page(request, db, me, now, Draft(), None)
 
 
 @router.post("/novo")
@@ -165,7 +202,7 @@ def edit_page(request: Request, db: Db, me: Me, now: Now, quote_id: UUID) -> Res
     quote = quotes.read(db, me.id, quote_id)
     if quote.status is not Status.DRAFT:
         return redirect(f"/orcamentos/{quote_id}?aviso=mudou")
-    return _form(request, db, me, now, Draft.saved(quote), quote)
+    return form_page(request, db, me, now, Draft.saved(quote), quote)
 
 
 @router.post("/{quote_id}/editar")
@@ -223,10 +260,10 @@ def _submit(
     action, _, position = str(form.get("do", "save")).partition(":")
     if action != "save":
         _rearrange(db, me.id, draft, action, position, str(form.get("service_id", "")))
-        return _form(request, db, me, now, draft, quote)
+        return form_page(request, db, me, now, draft, quote)
     data = _read(db, me.id, draft)
     if data is None:
-        return _form(request, db, me, now, draft, quote, status=422)
+        return form_page(request, db, me, now, draft, quote, status=422)
     try:
         return redirect(save(data))
     except Refused:
@@ -281,7 +318,7 @@ def _read(db: Session, account_id: UUID, draft: Draft) -> QuoteData | None:
     return data
 
 
-def _form(
+def form_page(
     request: Request,
     db: Session,
     me: Account,
@@ -301,7 +338,10 @@ def _form(
     return panel(request, db, me, now, "quote_form.html", status=status, **context)
 
 
-def _line(name: str, description: str, unit: str, unit_price: int, quantity: Decimal | None = None) -> Line:
+def _line(
+    name: str, description: str, unit: str, unit_price: int | None, quantity: Decimal | None = None
+) -> Line:
     shown = number(quantity) if quantity is not None else ""
-    values = (name, description, unit, shown, money(unit_price))
+    price = money(unit_price) if unit_price is not None else ""
+    values = (name, description, unit, shown, price)
     return Line(dict(zip(ITEM_FIELDS, values, strict=True)))

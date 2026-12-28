@@ -14,7 +14,7 @@ from buddi.quotes import ItemData, QuoteData
 from buddi.settings import Settings
 from buddi.web.app import create_app
 from buddi.web.deps import COOKIE, clock
-from tests.factories import new_account
+from tests.factories import Model, new_account
 
 NOW = datetime(2026, 12, 28, 15, 0, tzinfo=UTC)
 
@@ -49,7 +49,8 @@ class Office:
 
 @pytest.fixture
 def app(sessions: sessionmaker[Session]) -> FastAPI:
-    app = create_app(Settings(database_url="unused", public_url="https://buddi.example"), sessions)
+    settings = Settings(database_url="unused", public_url="https://buddi.example")
+    app = create_app(settings, sessions, Model(), None)
     app.dependency_overrides[clock] = lambda: NOW
     return app
 

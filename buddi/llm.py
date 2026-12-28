@@ -89,7 +89,7 @@ class Plan:
         try:
             body = json.loads(output)
         except json.JSONDecodeError:
-            raise Unavailable(f"Claude Code did not answer in JSON: {output[:300]}") from None
+            raise Unavailable("Claude Code did not answer in JSON") from None
         if body.get("subtype") == "error_max_structured_output_retries":
             raise InvalidAnswer("Claude Code could not follow the format")
         if body.get("is_error"):

@@ -663,6 +663,7 @@ tfoot td {
 .line {
 	display: grid;
 	grid-template:
+		'origin origin origin origin origin' auto
 		'name name name name remove' auto
 		'quantity unit price total total' auto
 		'description description description description description' auto / 6.5rem 6.5rem 8rem minmax(0, 1fr) auto;
@@ -671,6 +672,12 @@ tfoot td {
 	padding-bottom: 1.125rem;
 	border: 0;
 	border-bottom: 1px solid var(--line);
+}
+
+.line .origin {
+	display: grid;
+	grid-area: origin;
+	gap: 0.375rem;
 }
 
 .line .name {
@@ -735,6 +742,39 @@ tfoot td {
 .summary {
 	position: sticky;
 	top: 1.75rem;
+}
+
+.spoken {
+	grid-template-columns: 19rem minmax(0, 1fr);
+}
+
+.spoken > .stack {
+	grid-column: 2;
+}
+
+.spoken > .speech {
+	position: sticky;
+	top: 1.75rem;
+	grid-row: 1 / span 2;
+	grid-column: 1;
+	gap: 0.75rem;
+}
+
+.spoken > .summary {
+	position: static;
+	grid-row: 2;
+}
+
+mark {
+	background: none;
+	color: inherit;
+	font-weight: 600;
+	text-decoration: underline 2px;
+	text-underline-offset: 4px;
+}
+
+.status:empty {
+	display: none;
 }
 
 .business {
@@ -812,11 +852,15 @@ tfoot td {
 	}
 
 	.columns > *,
-	.side {
+	.side,
+	.spoken > .stack,
+	.spoken > .speech,
+	.spoken > .summary {
 		grid-area: auto;
 	}
 
-	.summary {
+	.summary,
+	.spoken > .speech {
 		position: static;
 	}
 }
@@ -868,6 +912,7 @@ tfoot td {
 
 	.line {
 		grid-template:
+			'origin origin origin' auto
 			'name name remove' auto
 			'quantity unit unit' auto
 			'price total total' auto

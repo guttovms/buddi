@@ -50,11 +50,11 @@ Now = Annotated[datetime, Depends(clock)]
 Form = Annotated[FormData, Depends(_form)]
 
 
-def _account(request: Request, db: Db, now: Now) -> Account:
+def signed_in(request: Request, db: Db, now: Now) -> Account:
     account = accounts.whose(db, request.cookies.get(COOKIE, ""), now)
     if account is None:
         raise LoginRequired
     return account
 
 
-Me = Annotated[Account, Depends(_account)]
+Me = Annotated[Account, Depends(signed_in)]

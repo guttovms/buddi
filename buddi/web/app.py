@@ -10,15 +10,19 @@ from sqlalchemy.orm import Session, sessionmaker
 from starlette.exceptions import HTTPException
 
 from buddi.errors import NotFound
+from buddi.listening import Listener
+from buddi.llm import Llm
 from buddi.settings import Settings
-from buddi.web import access, business, catalog, customer, quotes
+from buddi.web import access, business, catalog, customer, quotes, talking
 from buddi.web.deps import LoginRequired, from_this_site
 from buddi.web.pages import redirect, render
 
 BODY_LIMIT = 1024 * 1024
+RECORDING_LIMIT = 5 * BODY_LIMIT
 HEADERS = {
     "Content-Security-Policy": (
         "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; "
+        "connect-src 'self'; "
         "form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
     ),
     "Referrer-Policy": "same-origin",
@@ -28,13 +32,17 @@ HEADERS = {
 log = logging.getLogger("buddi.access")
 
 
-def create_app(settings: Settings, sessions: sessionmaker[Session]) -> FastAPI:
+def create_app(
+    settings: Settings, sessions: sessionmaker[Session], llm: Llm, listener: Listener | None
+) -> FastAPI:
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, dependencies=[Depends(from_this_site)])
     app.state.settings = settings
     app.state.sessions = sessions
+    app.state.llm = llm
+    app.state.listener = listener
     app.middleware("http")(_around)
     app.mount("/assets", StaticFiles(directory=Path(__file__).parent / "assets"), name="assets")
-    for module in (access, quotes, catalog, business, customer):
+    for module in (access, talking, quotes, catalog, business, customer):
         app.include_router(module.router)
     app.exception_handler(LoginRequired)(_log_in)
     app.exception_handler(NotFound)(_not_found)
@@ -46,7 +54,8 @@ def create_app(settings: Settings, sessions: sessionmaker[Session]) -> FastAPI:
 
 async def _around(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
     start = perf_counter()
-    if request.method == "POST" and not 0 <= _length(request) <= BODY_LIMIT:
+    limit = RECORDING_LIMIT if request.url.path == "/orcamentos/transcrever" else BODY_LIMIT
+    if request.method == "POST" and not 0 <= _length(request) <= limit:
         response: Response = _error(request, 413)
     else:
         response = await call_next(request)
