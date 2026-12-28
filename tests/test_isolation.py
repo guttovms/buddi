@@ -12,7 +12,7 @@ import pytest
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from buddi import catalog, quotes
+from buddi import accounts, catalog, quotes
 from buddi.catalog import CustomerData, ServiceData
 from buddi.core.status import Status
 from buddi.errors import NotFound
@@ -61,11 +61,21 @@ ATTACKS: dict[str, Callable[[Session, UUID, Ana], object]] = {
     "quotes.revise": lambda db, me, ana: quotes.revise(db, me, ana.sent, Status.SENT, NOW),
 }
 LISTS: dict[str, Callable[[Session, UUID], object]] = {
+    "quotes.list_quotes": lambda db, me: quotes.list_quotes(db, me, None, NOW).rows,
+    "quotes.overview": lambda db, me: [n for n in quotes.overview(db, me, NOW).counts.values() if n],
     "catalog.list_services": catalog.list_services,
     "catalog.list_customers": catalog.list_customers,
 }
 # These receive nothing that could belong to another account.
-HARMLESS = {"catalog.add_service", "catalog.add_customer"}
+HARMLESS = {
+    "catalog.add_service",
+    "catalog.add_customer",
+    "accounts.start_session",
+    "accounts.change_business",
+    "accounts.read_logo",
+    "accounts.change_logo",
+    "accounts.remove_logo",
+}
 
 
 def snapshot(db: Session) -> list[object]:
@@ -113,7 +123,8 @@ def test_every_operation_of_an_account_is_in_this_file() -> None:
             and "account_id" in inspect.signature(value).parameters
         }
 
-    assert operations(catalog) | operations(quotes) == ATTACKS.keys() | LISTS.keys() | HARMLESS
+    found = operations(accounts) | operations(catalog) | operations(quotes)
+    assert found == ATTACKS.keys() | LISTS.keys() | HARMLESS
 
 
 def test_the_snapshot_sees_the_data(db: Session, ana: Ana) -> None:

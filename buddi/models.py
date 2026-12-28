@@ -57,6 +57,14 @@ class Account(Base, kw_only=True):
     created_at: Mapped[datetime]
 
 
+class Logo(Base, kw_only=True):
+    __tablename__ = "logo"
+
+    account_id: Mapped[UUID] = mapped_column(ForeignKey("account.id", ondelete="CASCADE"), primary_key=True)
+    kind: Mapped[str]
+    content: Mapped[bytes] = mapped_column(repr=False)
+
+
 class LoginSession(Base, kw_only=True):
     __tablename__ = "login_session"
 
