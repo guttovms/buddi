@@ -1,0 +1,14 @@
+{% extends "customer/base.html" %}
+{% block content %}
+<header>
+	<h1>Recusar o orçamento?</h1>
+	<p class="muted">{{ view.business_name }} vai ver que você não quer. Se for só o preço ou um item, vale conversar antes.</p>
+</header>
+<div class="actions">
+	<form method="post" action="/o/{{ code }}/recusar">
+		<input type="hidden" name="versao" value="{{ version }}">
+		<button class="button primary">Recusar orçamento</button>
+	</form>
+	<a class="button quiet" href="/o/{{ code }}">Voltar</a>
+</div>
+{% endblock %}

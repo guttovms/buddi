@@ -1,0 +1,21 @@
+{% extends "panel.html" %}
+{% set menu = "services" %}
+{% block back %}<a class="back" href="/servicos">{{ ui.icon("arrow-left") }} Serviços</a>{% endblock %}
+{% block heading %}{{ "Editar serviço" if id else "Novo serviço" }}{% endblock %}
+{% block content %}
+{{ ui.problems_notice(problems) }}
+<form class="card stack narrow" id="main" method="post" novalidate>
+	{{ ui.field("name", "Nome", form.name, problems.name, maxlength=120, required=True) }}
+	<div class="pair">
+		{{ ui.field("unit_price", "Preço", form.unit_price, problems.unit_price, inputmode="decimal", required=True) }}
+		{{ ui.field("unit", "Unidade", form.unit, problems.unit, maxlength=20, required=True, list="units", hint="Como você cobra: m², hora, ponto.") }}
+	</div>
+	<datalist id="units">{% for unit in ("m²", "metro", "hora", "diária", "ponto", "unidade", "serviço") %}<option value="{{ unit }}">{% endfor %}</datalist>
+	{{ ui.field("description", "Descrição", form.description, problems.description, rows=3, maxlength=2000, hint="Opcional. Aparece no orçamento, abaixo do nome.") }}
+</form>
+<div class="row narrow">
+	{% if id %}<form method="post" action="/servicos/{{ id }}/apagar"><button class="button quiet">{{ ui.icon("trash") }} Apagar</button></form>{% endif %}
+	<button class="button primary push" form="main">Salvar</button>
+</div>
+{% if id %}<p class="muted narrow"><small>Mudar ou apagar não altera os orçamentos já feitos.</small></p>{% endif %}
+{% endblock %}

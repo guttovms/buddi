@@ -1,0 +1,39 @@
+{% extends "panel.html" %}
+{% set menu = wanted or "all" %}
+{% block heading %}{{ ui.labels[wanted][1] if wanted else "Orçamentos" }}{% endblock %}
+{% block beside %}<a class="button primary push" href="/orcamentos/novo">{{ ui.icon("plus") }} Novo orçamento</a>{% endblock %}
+{% block content %}
+<dl class="card numbers three">
+	<div><dt>{{ ui.icon("clock") }} Esperando resposta</dt><dd>{{ overview.counts[Situation.SENT] }}</dd></div>
+	<div><dt>{{ ui.icon("wallet") }} Valor em aberto</dt><dd>{{ overview.open_total|money }}</dd></div>
+	<div><dt>{{ ui.icon("circle-check") }} Aprovado no mês</dt><dd>{{ overview.approved_this_month|money }}</dd></div>
+</dl>
+<div class="card table">
+	{% if page.rows %}
+	<table class="quotes">
+		<thead><tr><th>Orçamento</th><th class="end">Valor</th><th>Situação</th><th class="end">Desde</th></tr></thead>
+		<tbody>
+			{% for row in page.rows %}
+			<tr>
+				<td><a href="/orcamentos/{{ row.id }}">{{ row.customer_name }}</a><small>Nº {{ row.number }}{% if row.first_item %}, {{ row.first_item }}{% if row.items > 1 %} e mais {{ row.items - 1 }}{% endif %}{% endif %}</small></td>
+				<td class="end">{{ row.total|money }}</td>
+				<td>{{ ui.pill(row.situation) }}</td>
+				<td class="end"><time datetime="{{ row.since.isoformat() }}">{{ row.since|day }}</time></td>
+			</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+	{% elif wanted or number > 1 %}
+	<p class="empty">Nenhum orçamento aqui.</p>
+	{% else %}
+	<p class="empty">Você ainda não tem orçamentos. <a href="/orcamentos/novo">Monte o primeiro</a>.</p>
+	{% endif %}
+</div>
+{% if number > 1 or page.more %}
+{% set filter = "situacao=" ~ slug ~ "&" if slug else "" %}
+<nav class="row" aria-label="Páginas">
+	{% if number > 1 %}<a href="/orcamentos?{{ filter }}pagina={{ number - 1 }}">Mais recentes</a>{% endif %}
+	{% if page.more %}<a class="push" href="/orcamentos?{{ filter }}pagina={{ number + 1 }}">Mais antigos</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

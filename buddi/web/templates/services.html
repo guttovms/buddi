@@ -1,0 +1,23 @@
+{% extends "panel.html" %}
+{% set menu = "services" %}
+{% block heading %}Serviços{% endblock %}
+{% block beside %}<a class="button primary push" href="/servicos/novo">{{ ui.icon("plus") }} Novo serviço</a>{% endblock %}
+{% block content %}
+<div class="card table">
+	{% if services %}
+	<table class="two">
+		<thead><tr><th>Serviço</th><th class="end">Preço</th></tr></thead>
+		<tbody>
+			{% for service in services %}
+			<tr>
+				<td><a href="/servicos/{{ service.id }}">{{ service.name }}</a>{% if service.description %}<small>{{ service.description }}</small>{% endif %}</td>
+				<td class="end">{{ service.unit_price|money }} <span class="muted">por {{ service.unit }}</span></td>
+			</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+	{% else %}
+	<p class="empty">Cadastre o que você faz e quanto cobra. Depois é só escolher ao montar um orçamento.</p>
+	{% endif %}
+</div>
+{% endblock %}

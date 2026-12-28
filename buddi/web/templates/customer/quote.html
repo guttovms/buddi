@@ -1,0 +1,53 @@
+{% extends "customer/base.html" %}
+{% set first_name = view.customer_name.split()[0] %}
+{% set version = view.version %}
+{% block content %}
+{% if refused %}<p class="notice" role="alert">O orçamento mudou antes da sua resposta, e ela não foi registrada. Veja a situação atual.</p>{% endif %}
+<header>
+	{% if view.situation == Situation.SENT %}
+	<h1>{{ first_name }}, aqui está seu orçamento</h1>
+	<p class="muted">Válido até {{ version.expires_at|last_day }}.</p>
+	{% elif view.situation == Situation.APPROVED %}
+	<div class="done">{{ ui.icon("check") }}</div>
+	<h1>Orçamento aprovado</h1>
+	<p class="muted">Sua resposta foi registrada. Combine o início com {{ view.business_name }}.</p>
+	{% elif view.situation == Situation.DECLINED %}
+	<h1>Orçamento recusado</h1>
+	<p class="muted">Sua resposta foi registrada. Se mudar de ideia, fale com {{ view.business_name }}.</p>
+	{% elif view.situation == Situation.EXPIRED %}
+	<h1>Este orçamento venceu</h1>
+	<p class="muted">Ele valia até {{ version.expires_at|last_day }}. Peça um novo para {{ view.business_name }}.</p>
+	{% else %}
+	<h1>Este orçamento está sendo revisto</h1>
+	<p class="muted">{{ view.business_name }} está mudando os valores. Abra este mesmo link mais tarde para ver a versão nova.</p>
+	{% endif %}
+</header>
+{% if version %}
+<section class="card">
+	<div class="between"><h2>Orçamento {{ view.number }}</h2>{% if version.number > 1 %}<small>versão {{ version.number }}</small>{% endif %}</div>
+	<ul class="bill">
+		{% for item in version["items"] %}
+		<li>
+			<p class="between"><span>{{ item.name }}</span> <span class="nowrap">{{ item.total|money }}</span></p>
+			<small>{{ item.quantity|number }} {{ item.unit }} × {{ item.unit_price|money }}</small>
+			{% if item.description %}<small class="lines">{{ item.description }}</small>{% endif %}
+		</li>
+		{% endfor %}
+	</ul>
+	<p class="between total"><span>Total</span> <span class="nowrap">{{ version.total|money }}</span></p>
+</section>
+{% if version.payment_terms %}<section class="card"><h2>Pagamento</h2><p class="lines">{{ version.payment_terms }}</p></section>{% endif %}
+{% if version.notes %}<section class="card"><h2>Observações</h2><p class="lines">{{ version.notes }}</p></section>{% endif %}
+{% endif %}
+<div class="actions">
+	{% if view.situation == Situation.SENT %}
+	<form method="post" action="/o/{{ code }}/aprovar">
+		<input type="hidden" name="versao" value="{{ version.number }}">
+		<button class="button primary">{{ ui.icon("check") }} Aprovar orçamento</button>
+	</form>
+	<a class="button quiet" href="/o/{{ code }}/recusar?versao={{ version.number }}">Não quero</a>
+	{% endif %}
+	{% if phone %}<a class="button{% if view.situation == Situation.SENT %} quiet{% endif %}" href="https://wa.me/{{ phone }}" target="_blank" rel="noopener">{{ ui.icon("message") }} Falar com {{ view.business_name }}</a>{% endif %}
+	{% if version %}<button class="button quiet" type="button" data-print hidden>{{ ui.icon("printer") }} Imprimir ou salvar em PDF</button>{% endif %}
+</div>
+{% endblock %}

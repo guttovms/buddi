@@ -1,0 +1,79 @@
+{% extends "panel.html" %}
+{% set menu = Situation.DRAFT if quote else "new" %}
+{% macro cell(line, index, name, label, kind="") %}
+{% set id = "item-" ~ index ~ "-" ~ name %}
+<div class="field {{ name }}">
+	<label for="{{ id }}">{{ label }}</label>
+	<input id="{{ id }}" name="item_{{ name }}" value="{{ line["values"][name] }}"{% if line.problems[name] %} aria-invalid="true" aria-describedby="{{ id }}-problem"{% endif %}{{ kwargs|xmlattr }}>
+	{% if line.problems[name] %}<p class="problem" id="{{ id }}-problem">{{ line.problems[name] }}</p>{% endif %}
+</div>
+{% endmacro %}
+{% block back %}<a class="back" href="{{ "/orcamentos/" ~ quote.id if quote else "/orcamentos" }}">{{ ui.icon("arrow-left") }} {{ "Orçamento " ~ quote.number if quote else "Orçamentos" }}</a>{% endblock %}
+{% block heading %}{{ "Editar orçamento " ~ quote.number if quote else "Novo orçamento" }}{% endblock %}
+{% block content %}
+{{ ui.problems_notice(draft.problems) }}
+<form class="columns" method="post" action="{{ action }}" novalidate>
+	<button class="unseen" name="do" value="save" tabindex="-1">Salvar</button>
+	<div class="stack">
+		<section class="card stack">
+			<h2>Cliente</h2>
+			{% if quote and quote.version > 1 %}
+			<input type="hidden" name="customer_id" value="{{ draft.customer_id }}">
+			<p>{{ quote.customer.name }} <small>O link já foi enviado, então o cliente não muda.</small></p>
+			{% else %}
+			<div class="field">
+				<label for="customer_id">Para quem é</label>
+				<select id="customer_id" name="customer_id"{% if draft.problems.customer_id %} aria-invalid="true"{% endif %}>
+					<option value="">Cliente novo</option>
+					{% for customer in customers %}<option value="{{ customer.id }}"{% if customer.id|string == draft.customer_id %} selected{% endif %}>{{ customer.name }}</option>{% endfor %}
+				</select>
+			</div>
+			<div class="pair new-customer">
+				{{ ui.field("new_name", "Nome", draft.new_name, draft.problems.new_name, maxlength=120) }}
+				{{ ui.field("new_phone", "Telefone", draft.new_phone, draft.problems.new_phone, type="tel", maxlength=120) }}
+			</div>
+			{% endif %}
+		</section>
+		<section class="card lines-card" id="itens">
+			<h2>Itens</h2>
+			{% for line in draft.lines %}
+			<fieldset class="line">
+				<legend class="unseen">Item {{ loop.index }}</legend>
+				{{ cell(line, loop.index0, "name", "Nome", maxlength=120) }}
+				{{ cell(line, loop.index0, "quantity", "Quantidade", inputmode="decimal") }}
+				{{ cell(line, loop.index0, "unit", "Unidade", maxlength=20) }}
+				{{ cell(line, loop.index0, "unit_price", "Preço", inputmode="decimal") }}
+				<p class="line-total"><small>Total</small> {{ line.total|money if line.total is not none else "a calcular" }}</p>
+				<button class="button quiet" name="do" value="remove:{{ loop.index0 }}" formaction="{{ action }}#itens" aria-label="Remover item {{ loop.index }}">{{ ui.icon("trash") }}</button>
+				{{ cell(line, loop.index0, "description", "Descrição", maxlength=2000) }}
+			</fieldset>
+			{% else %}
+			<p class="muted">Escolha um serviço do seu catálogo ou escreva um item.</p>
+			{% endfor %}
+			<div class="adding">
+				{% if services %}
+				<label class="unseen" for="service_id">Serviço do catálogo</label>
+				<select id="service_id" name="service_id">
+					{% for service in services %}<option value="{{ service.id }}">{{ service.name }}, {{ service.unit_price|money }} por {{ service.unit }}</option>{% endfor %}
+				</select>
+				<button class="button" name="do" value="add" formaction="{{ action }}#itens">{{ ui.icon("plus") }} Adicionar</button>
+				{% endif %}
+				<button class="button{% if services %} quiet{% endif %}" name="do" value="blank" formaction="{{ action }}#itens">Escrever um item</button>
+			</div>
+		</section>
+		<section class="card stack">
+			<h2>Condições</h2>
+			{{ ui.field("payment_terms", "Pagamento", draft.payment_terms, draft.problems.payment_terms, rows=2, maxlength=2000) }}
+			{{ ui.field("valid_days", "Validade em dias", draft.valid_days, draft.problems.valid_days, inputmode="numeric", hint="Conta a partir do dia em que você gera o link.") }}
+			{{ ui.field("notes", "Observações", draft.notes, draft.problems.notes, rows=3, maxlength=2000) }}
+		</section>
+	</div>
+	<section class="card stack side summary">
+		<div><small>Total</small><p class="big">{{ draft.total|money }}</p></div>
+		{% if "items" in draft.problems %}<p class="reason">{{ draft.problems.get("items") }}</p>{% endif %}
+		<button class="button primary" name="do" value="save">Salvar rascunho</button>
+		<button class="button" name="do" value="total">Calcular total</button>
+		<p class="muted"><small>O cliente só vê depois que você gerar o link.</small></p>
+	</section>
+</form>
+{% endblock %}

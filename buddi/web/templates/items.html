@@ -1,0 +1,16 @@
+{% macro items_table(version) %}
+<table class="items">
+	<thead><tr><th>Item</th><th class="end">Quantidade</th><th class="end">Preço</th><th class="end">Total</th></tr></thead>
+	<tbody>
+		{% for item in version["items"] %}
+		<tr>
+			<td>{{ item.name }}{% if item.description %}<small>{{ item.description }}</small>{% endif %}</td>
+			<td class="end">{{ item.quantity|number }} {{ item.unit }}</td>
+			<td class="end">{{ item.unit_price|money }}</td>
+			<td class="end">{{ item.total|money }}</td>
+		</tr>
+		{% endfor %}
+	</tbody>
+	<tfoot><tr><th colspan="3" scope="row">Total</th><td class="end">{{ version.total|money }}</td></tr></tfoot>
+</table>
+{% endmacro %}

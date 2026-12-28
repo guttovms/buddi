@@ -1,0 +1,24 @@
+{% extends "panel.html" %}
+{% set menu = "business" %}
+{% block heading %}Meu negócio{% endblock %}
+{% block content %}
+{{ ui.problems_notice(problems) }}
+<form class="card stack narrow" method="post" action="/negocio" novalidate>
+	<h2>Dados</h2>
+	{{ ui.field("business_name", "Nome do negócio", form.business_name, problems.business_name, maxlength=120, required=True, hint="É o nome que seu cliente vê no orçamento.") }}
+	<div class="pair">
+		{{ ui.field("phone", "Telefone", form.phone, problems.phone, type="tel", maxlength=120, hint="Com DDD, para o cliente falar com você.") }}
+		{{ ui.field("city", "Cidade", form.city, problems.city, maxlength=120) }}
+	</div>
+	<div class="row"><button class="button primary push">Salvar dados</button></div>
+</form>
+<section class="card stack narrow">
+	<h2>Logo</h2>
+	{% if has_logo %}<img class="logo" src="/negocio/logo" alt="Logo atual">{% endif %}
+	<form method="post" action="/negocio/logo" enctype="multipart/form-data" class="stack">
+		{{ ui.field("logo", "Trocar imagem" if has_logo else "Escolher imagem", "", problems.logo, type="file", accept="image/png,image/jpeg,image/webp", required=True, hint="PNG, JPEG ou WebP, com até 512 KB.") }}
+		<div class="row"><button class="button push">Enviar logo</button></div>
+	</form>
+	{% if has_logo %}<form method="post" action="/negocio/logo/apagar"><button class="button quiet">{{ ui.icon("trash") }} Apagar logo</button></form>{% endif %}
+</section>
+{% endblock %}

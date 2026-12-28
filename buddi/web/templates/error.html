@@ -1,0 +1,14 @@
+{% extends "single.html" %}
+{% set texts = {
+	404: ("Página não encontrada", "Confira o endereço. Se você recebeu este link de alguém, peça que envie de novo."),
+	403: ("Ação recusada", "Este pedido não saiu de uma página do Buddi. Volte e tente de novo."),
+	413: ("Arquivo grande demais", "Escolha um arquivo menor e tente de novo."),
+	500: ("Algo deu errado aqui", "O problema é nosso, e nada foi salvo. Tente de novo em instantes."),
+} %}
+{% set heading, text = texts.get(code, ("Não deu para concluir", "Volte e tente de novo.")) %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<h1>{{ heading }}</h1>
+<p class="muted">{{ text }}</p>
+<a class="button" href="/">Ir para o início</a>
+{% endblock %}
