@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session, selectinload
 
 from buddi import catalog
 from buddi.core.money import line_total
-from buddi.core.status import Change, Situation, Status, after, expires_at
+from buddi.core.status import Actor, Change, Situation, Status, after, expires_at
 from buddi.errors import NotFound, Reason, Refused
 from buddi.fields import Cents, Long, Name, Unit
 from buddi.models import Account, Quote, QuoteEvent, QuoteItem, QuoteVersion
@@ -58,7 +58,7 @@ def create(db: Session, account_id: UUID, data: QuoteData, now: datetime) -> Quo
         number=number,
         created_at=now,
         versions=[version],
-        events=[QuoteEvent(version=1, before=None, after=Status.DRAFT, actor=Change.SEND.actor, at=now)],
+        events=[QuoteEvent(version=1, before=None, after=Status.DRAFT, actor=Actor.ACCOUNT, at=now)],
     )
     db.add(quote)
     db.flush()
