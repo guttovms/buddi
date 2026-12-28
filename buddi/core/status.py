@@ -12,6 +12,16 @@ class Status(StrEnum):
     DECLINED = "declined"
 
 
+class Situation(StrEnum):
+    """What people see: a sent quote expires without any change in the database."""
+
+    DRAFT = "draft"
+    SENT = "sent"
+    APPROVED = "approved"
+    DECLINED = "declined"
+    EXPIRED = "expired"
+
+
 class Actor(StrEnum):
     ACCOUNT = "account"
     CUSTOMER = "customer"
