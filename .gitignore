@@ -9,3 +9,5 @@ dist/
 .vscode/
 .idea/
 evals/results/tuning-*
+# Copies that iCloud Drive makes when many files change at once.
+* [0-9].*
