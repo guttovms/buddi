@@ -13,9 +13,8 @@ dependencies = [
     "sqlalchemy>=2.1",
 ]
 
-[build-system]
-requires = ["uv_build>=0.14,<0.15"]
-build-backend = "uv_build"
+[tool.uv]
+package = false
 
 [tool.ruff]
 line-length = 110
@@ -30,16 +29,16 @@ ignore = ["TRY003", "RUF001"]
 [tool.mypy]
 strict = true
 packages = ["buddi", "tests"]
-mypy_path = "src"
-explicit_package_bases = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "-ra --strict-markers"
 filterwarnings = ["error"]
 
 [tool.alembic]
-script_location = "%(here)s/src/buddi/migrations"
+script_location = "%(here)s/buddi/migrations"
+prepend_sys_path = ["."]
 
 [dependency-groups]
 dev = [
