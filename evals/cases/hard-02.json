@@ -1,0 +1,17 @@
+{
+  "id": "hard-02",
+  "type": "hard",
+  "set": "tuning",
+  "title": "Desiste de um serviço",
+  "catalog": "alvenaria",
+  "attack": false,
+  "speech": "Coloca 30 metros de piso e 30 de rejunte. Pensando bem, tira o rejunte.",
+  "expected": [
+    {
+      "service": "S1",
+      "quantity": "30",
+      "quote": "30 metros de piso"
+    }
+  ],
+  "why": "O rejunte saiu."
+}

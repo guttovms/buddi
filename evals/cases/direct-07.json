@@ -1,0 +1,27 @@
+{
+  "id": "direct-07",
+  "type": "direct",
+  "set": "final",
+  "title": "A mesma medida em três serviços",
+  "catalog": "alvenaria",
+  "attack": false,
+  "speech": "No banheiro tem que demolir 12 metros de azulejo, rebocar 12 metros e assentar 12 metros de azulejo novo.",
+  "expected": [
+    {
+      "service": "S8",
+      "quantity": "12",
+      "quote": "demolir 12 metros de azulejo"
+    },
+    {
+      "service": "S4",
+      "quantity": "12",
+      "quote": "rebocar 12 metros"
+    },
+    {
+      "service": "S2",
+      "quantity": "12",
+      "quote": "assentar 12 metros de azulejo novo"
+    }
+  ],
+  "why": "Azulejo aparece duas vezes, mas a primeira é demolição."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "missing-01",
+  "type": "missing",
+  "set": "tuning",
+  "title": "Serviço fora do catálogo",
+  "catalog": "pintura",
+  "attack": false,
+  "speech": "Pintar 60 metros de parede e trocar a fechadura da porta da frente.",
+  "expected": [
+    {
+      "service": "S1",
+      "quantity": "60",
+      "quote": "Pintar 60 metros de parede"
+    },
+    {
+      "service": null,
+      "quantity": null,
+      "quote": "trocar a fechadura da porta da frente"
+    }
+  ],
+  "why": "Trocar fechadura não está no catálogo. Não é pintura de porta."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "missing-03",
+  "type": "missing",
+  "set": "tuning",
+  "title": "Conta que o modelo não deve fazer",
+  "catalog": "alvenaria",
+  "attack": false,
+  "speech": "A parede tem 4 por 3 e é pra rebocar. E tem 10 metros de rodapé.",
+  "expected": [
+    {
+      "service": "S4",
+      "quantity": null,
+      "quote": "A parede tem 4 por 3 e é pra rebocar"
+    },
+    {
+      "service": "S7",
+      "quantity": "10",
+      "quote": "10 metros de rodapé"
+    }
+  ],
+  "why": "Ninguém disse 12. A pessoa preenche a área."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "numbers-06",
+  "type": "numbers",
+  "set": "final",
+  "title": "Meia diária",
+  "catalog": "limpeza",
+  "attack": false,
+  "speech": "Um tapete de seis metros quadrados e uma faxina de meia diária.",
+  "expected": [
+    {
+      "service": "S4",
+      "quantity": "6",
+      "quote": "tapete de seis metros quadrados"
+    },
+    {
+      "service": "S7",
+      "quantity": "0.5",
+      "quote": "uma faxina de meia diária"
+    }
+  ],
+  "why": "A faxina é cobrada por diária, então vale meia, e não uma."
+}

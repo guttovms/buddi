@@ -1,0 +1,22 @@
+{
+  "id": "direct-04",
+  "type": "direct",
+  "set": "final",
+  "title": "Quantidade de lugares, e não de sofás",
+  "catalog": "limpeza",
+  "attack": false,
+  "speech": "Lavar um sofá de 3 lugares e 2 colchões de casal.",
+  "expected": [
+    {
+      "service": "S1",
+      "quantity": "3",
+      "quote": "um sofá de 3 lugares"
+    },
+    {
+      "service": "S3",
+      "quantity": "2",
+      "quote": "2 colchões de casal"
+    }
+  ],
+  "why": "O sofá é cobrado por lugar, então vale o 3."
+}

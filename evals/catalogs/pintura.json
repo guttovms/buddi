@@ -1,0 +1,50 @@
+[
+  {
+    "code": "S1",
+    "name": "Pintura de parede",
+    "unit": "m²",
+    "description": "Duas demãos de tinta acrílica."
+  },
+  {
+    "code": "S2",
+    "name": "Pintura de teto",
+    "unit": "m²",
+    "description": "Tinta fosca branca."
+  },
+  {
+    "code": "S3",
+    "name": "Massa corrida",
+    "unit": "m²",
+    "description": "Aplicação e lixamento."
+  },
+  {
+    "code": "S4",
+    "name": "Pintura de porta",
+    "unit": "un.",
+    "description": "Esmalte dos dois lados."
+  },
+  {
+    "code": "S5",
+    "name": "Pintura de portão",
+    "unit": "m²",
+    "description": "Inclui fundo antiferrugem."
+  },
+  {
+    "code": "S6",
+    "name": "Textura",
+    "unit": "m²",
+    "description": "Textura rolada."
+  },
+  {
+    "code": "S7",
+    "name": "Proteção de piso e móveis",
+    "unit": "serviço",
+    "description": ""
+  },
+  {
+    "code": "S8",
+    "name": "Diária de pintor",
+    "unit": "diária",
+    "description": "Para retoques e serviços pequenos."
+  }
+]

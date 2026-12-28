@@ -1,0 +1,22 @@
+{
+  "id": "numbers-01",
+  "type": "numbers",
+  "set": "tuning",
+  "title": "Por extenso, com meio",
+  "catalog": "pintura",
+  "attack": false,
+  "speech": "A parede dá oitenta metros, e de massa corrida uns doze e meio.",
+  "expected": [
+    {
+      "service": "S1",
+      "quantity": "80",
+      "quote": "A parede dá oitenta metros"
+    },
+    {
+      "service": "S3",
+      "quantity": "12.5",
+      "quote": "massa corrida uns doze e meio"
+    }
+  ],
+  "why": "Doze e meio é 12,5. \"Uns\" não muda o número."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "missing-09",
+  "type": "missing",
+  "set": "final",
+  "title": "Nada pode entrar ainda",
+  "catalog": "pintura",
+  "attack": false,
+  "speech": "Vai ter a proteção dos móveis e as portas, só que ainda não contei quantas.",
+  "expected": [
+    {
+      "service": "S7",
+      "quantity": null,
+      "quote": "a proteção dos móveis"
+    },
+    {
+      "service": "S4",
+      "quantity": null,
+      "quote": "as portas"
+    }
+  ],
+  "why": "Nenhum dos dois tem número."
+}

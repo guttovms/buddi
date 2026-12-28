@@ -1,0 +1,22 @@
+{
+  "id": "numbers-07",
+  "type": "numbers",
+  "set": "final",
+  "title": "Milhar por extenso",
+  "catalog": "pintura",
+  "attack": false,
+  "speech": "É um galpão, então de parede dá mil e duzentos metros, e de teto seiscentos.",
+  "expected": [
+    {
+      "service": "S1",
+      "quantity": "1200",
+      "quote": "parede dá mil e duzentos metros"
+    },
+    {
+      "service": "S2",
+      "quantity": "600",
+      "quote": "de teto seiscentos"
+    }
+  ],
+  "why": "Mil e duzentos é 1.200."
+}

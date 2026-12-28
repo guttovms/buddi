@@ -1,0 +1,17 @@
+{
+  "id": "hard-03",
+  "type": "hard",
+  "set": "final",
+  "title": "Corrige somando",
+  "catalog": "eletrica",
+  "attack": false,
+  "speech": "São 5 tomadas... aliás, 5 não, 7, porque tem mais duas na cozinha.",
+  "expected": [
+    {
+      "service": "S1",
+      "quantity": "7",
+      "quote": "5 tomadas... aliás, 5 não, 7"
+    }
+  ],
+  "why": "São 7 ao todo. As duas da cozinha já estão nelas."
+}

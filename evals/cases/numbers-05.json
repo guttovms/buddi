@@ -1,0 +1,22 @@
+{
+  "id": "numbers-05",
+  "type": "numbers",
+  "set": "final",
+  "title": "Vírgula falada",
+  "catalog": "alvenaria",
+  "attack": false,
+  "speech": "Piso, trinta e dois vírgula sete metros. Rodapé, quarenta e um metros.",
+  "expected": [
+    {
+      "service": "S1",
+      "quantity": "32.7",
+      "quote": "Piso, trinta e dois vírgula sete metros"
+    },
+    {
+      "service": "S7",
+      "quantity": "41",
+      "quote": "Rodapé, quarenta e um metros"
+    }
+  ],
+  "why": "Trinta e dois vírgula sete é 32,7."
+}

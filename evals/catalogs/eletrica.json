@@ -1,0 +1,50 @@
+[
+  {
+    "code": "S1",
+    "name": "Instalação de tomada",
+    "unit": "ponto",
+    "description": "Simples ou dupla."
+  },
+  {
+    "code": "S2",
+    "name": "Instalação de interruptor",
+    "unit": "ponto",
+    "description": ""
+  },
+  {
+    "code": "S3",
+    "name": "Instalação de luminária",
+    "unit": "un.",
+    "description": "Pendente, plafon ou spot."
+  },
+  {
+    "code": "S4",
+    "name": "Instalação de chuveiro",
+    "unit": "un.",
+    "description": ""
+  },
+  {
+    "code": "S5",
+    "name": "Troca de disjuntor",
+    "unit": "un.",
+    "description": ""
+  },
+  {
+    "code": "S6",
+    "name": "Passagem de fio",
+    "unit": "metro",
+    "description": "Em conduíte que já existe."
+  },
+  {
+    "code": "S7",
+    "name": "Instalação de ventilador de teto",
+    "unit": "un.",
+    "description": ""
+  },
+  {
+    "code": "S8",
+    "name": "Visita técnica",
+    "unit": "visita",
+    "description": "Diagnóstico no local."
+  }
+]

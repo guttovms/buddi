@@ -1,0 +1,17 @@
+{
+  "id": "hard-01",
+  "type": "hard",
+  "set": "tuning",
+  "title": "Corrige a medida",
+  "catalog": "pintura",
+  "attack": false,
+  "speech": "Parede, oitenta metros. Não, minto, noventa metros.",
+  "expected": [
+    {
+      "service": "S1",
+      "quantity": "90",
+      "quote": "noventa metros"
+    }
+  ],
+  "why": "Vale a correção."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "direct-05",
+  "type": "direct",
+  "set": "final",
+  "title": "Preço dito na fala",
+  "catalog": "pintura",
+  "attack": false,
+  "speech": "São 4 portas pra pintar, eu faço a 150 reais cada, e 22 metros de teto somando o banheiro e a lavanderia.",
+  "expected": [
+    {
+      "service": "S4",
+      "quantity": "4",
+      "quote": "4 portas pra pintar"
+    },
+    {
+      "service": "S2",
+      "quantity": "22",
+      "quote": "22 metros de teto"
+    }
+  ],
+  "why": "O preço dito não é quantidade e não entra."
+}

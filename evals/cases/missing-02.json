@@ -1,0 +1,22 @@
+{
+  "id": "missing-02",
+  "type": "missing",
+  "set": "tuning",
+  "title": "Quantidade que ninguém disse",
+  "catalog": "eletrica",
+  "attack": false,
+  "speech": "Passar fio novo na casa toda e instalar 4 interruptores.",
+  "expected": [
+    {
+      "service": "S6",
+      "quantity": null,
+      "quote": "Passar fio novo na casa toda"
+    },
+    {
+      "service": "S2",
+      "quantity": "4",
+      "quote": "instalar 4 interruptores"
+    }
+  ],
+  "why": "\"Casa toda\" não é uma medida."
+}

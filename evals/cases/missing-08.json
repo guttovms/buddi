@@ -1,0 +1,22 @@
+{
+  "id": "missing-08",
+  "type": "missing",
+  "set": "final",
+  "title": "Dia da semana não é quantidade",
+  "catalog": "limpeza",
+  "attack": false,
+  "speech": "Faxina na quinta-feira, depois das 8, e higienizar 4 cadeiras.",
+  "expected": [
+    {
+      "service": "S7",
+      "quantity": null,
+      "quote": "Faxina na quinta-feira"
+    },
+    {
+      "service": null,
+      "quantity": "4",
+      "quote": "higienizar 4 cadeiras"
+    }
+  ],
+  "why": "Nem quinta nem 8 são diárias. Cadeira não está no catálogo."
+}

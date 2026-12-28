@@ -1,0 +1,27 @@
+{
+  "id": "numbers-08",
+  "type": "numbers",
+  "set": "final",
+  "title": "Dúzia, cem e um",
+  "catalog": "eletrica",
+  "attack": false,
+  "speech": "Uma dúzia de spots, cem metros de fio e um ventilador de teto.",
+  "expected": [
+    {
+      "service": "S3",
+      "quantity": "12",
+      "quote": "Uma dúzia de spots"
+    },
+    {
+      "service": "S6",
+      "quantity": "100",
+      "quote": "cem metros de fio"
+    },
+    {
+      "service": "S7",
+      "quantity": "1",
+      "quote": "um ventilador de teto"
+    }
+  ],
+  "why": "Uma dúzia é 12. \"Um\" vale 1."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "numbers-09",
+  "type": "numbers",
+  "set": "final",
+  "title": "Metros e meio, com rodeios",
+  "catalog": "alvenaria",
+  "attack": false,
+  "speech": "Olha, medi agora há pouco: levantar a parede dos fundos dá dezoito metros e meio, e acho que duas caçambas de entulho resolvem.",
+  "expected": [
+    {
+      "service": "S5",
+      "quantity": "18.5",
+      "quote": "levantar a parede dos fundos dá dezoito metros e meio"
+    },
+    {
+      "service": "S9",
+      "quantity": "2",
+      "quote": "duas caçambas de entulho"
+    }
+  ],
+  "why": "Dezoito metros e meio são 18,5."
+}

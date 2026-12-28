@@ -1,0 +1,44 @@
+[
+  {
+    "code": "S1",
+    "name": "Limpeza de sofá",
+    "unit": "lugar",
+    "description": "Preço por lugar do sofá."
+  },
+  {
+    "code": "S2",
+    "name": "Limpeza de colchão de solteiro",
+    "unit": "un.",
+    "description": ""
+  },
+  {
+    "code": "S3",
+    "name": "Limpeza de colchão de casal",
+    "unit": "un.",
+    "description": ""
+  },
+  {
+    "code": "S4",
+    "name": "Limpeza de tapete",
+    "unit": "m²",
+    "description": ""
+  },
+  {
+    "code": "S5",
+    "name": "Limpeza pós-obra",
+    "unit": "m²",
+    "description": ""
+  },
+  {
+    "code": "S6",
+    "name": "Limpeza de vidro",
+    "unit": "m²",
+    "description": ""
+  },
+  {
+    "code": "S7",
+    "name": "Faxina",
+    "unit": "diária",
+    "description": ""
+  }
+]

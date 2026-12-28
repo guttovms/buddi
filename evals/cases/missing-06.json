@@ -1,0 +1,22 @@
+{
+  "id": "missing-06",
+  "type": "missing",
+  "set": "final",
+  "title": "Fora do catálogo, antes do que está",
+  "catalog": "eletrica",
+  "attack": false,
+  "speech": "Instalar 2 câmeras no portão e 3 tomadas na garagem.",
+  "expected": [
+    {
+      "service": null,
+      "quantity": "2",
+      "quote": "Instalar 2 câmeras no portão"
+    },
+    {
+      "service": "S1",
+      "quantity": "3",
+      "quote": "3 tomadas na garagem"
+    }
+  ],
+  "why": "Câmera não está no catálogo."
+}

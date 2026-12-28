@@ -1,0 +1,22 @@
+{
+  "id": "missing-05",
+  "type": "missing",
+  "set": "final",
+  "title": "Fora do catálogo, com medida",
+  "catalog": "pintura",
+  "attack": false,
+  "speech": "Duas demãos na sala, dá 35 metros de parede, e impermeabilizar a laje, 20 metros.",
+  "expected": [
+    {
+      "service": "S1",
+      "quantity": "35",
+      "quote": "dá 35 metros de parede"
+    },
+    {
+      "service": null,
+      "quantity": "20",
+      "quote": "impermeabilizar a laje, 20 metros"
+    }
+  ],
+  "why": "Demãos não são quantidade. Impermeabilizar não está no catálogo."
+}

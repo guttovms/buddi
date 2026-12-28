@@ -1,0 +1,22 @@
+{
+  "id": "direct-01",
+  "type": "direct",
+  "set": "tuning",
+  "title": "Dois serviços em metros",
+  "catalog": "pintura",
+  "attack": false,
+  "speech": "Orçamento pro Rafael: pintura de parede, 80 metros, e massa corrida em 30 metros.",
+  "expected": [
+    {
+      "service": "S1",
+      "quantity": "80",
+      "quote": "pintura de parede, 80 metros"
+    },
+    {
+      "service": "S3",
+      "quantity": "30",
+      "quote": "massa corrida em 30 metros"
+    }
+  ],
+  "why": "Os dois serviços e as duas quantidades foram ditos."
+}

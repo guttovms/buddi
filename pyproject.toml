@@ -32,7 +32,7 @@ ignore = ["TRY003", "RUF001"]
 
 [tool.mypy]
 strict = true
-packages = ["buddi", "tests"]
+packages = ["buddi", "evals", "tests"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
