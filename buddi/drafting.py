@@ -35,8 +35,9 @@ def suggest(llm: Llm, speech: str, services: Sequence[Service]) -> list[Suggesti
 
 def _suggestion(finding: Finding, service: Service | None) -> Suggestion:
     claim, doubt = finding.claim, finding.doubt
+    said = claim.quote.strip()
     return Suggestion(
-        name=service.name if service else claim.quote.strip()[:120],
+        name=service.name if service else said[:1].upper() + said[1:120],
         description=service.description if service else "",
         unit=service.unit if service else "",
         unit_price=service.unit_price if service else None,

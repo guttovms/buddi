@@ -116,7 +116,8 @@ class Api:
                 output_format=answer,
                 timeout=TIMEOUT,
             )
-        except anthropic.APIError as error:
+        except (anthropic.APIError, TypeError) as error:
+            # Without any credential, the client raises TypeError.
             raise Unavailable(f"Anthropic API: {error}") from None
         except ValueError as error:
             raise InvalidAnswer(str(error)) from None

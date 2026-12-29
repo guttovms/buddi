@@ -91,6 +91,7 @@
 	</div>
 	<section class="card stack side summary">
 		<div><small>Total</small><p class="big">{{ draft.total|money }}</p></div>
+		{% if draft.waiting %}<p class="reason">{{ "1 item espera você e ainda não está" if draft.waiting == 1 else draft.waiting ~ " itens esperam você e ainda não estão" }} no total.</p>{% endif %}
 		{% if "items" in draft.problems %}<p class="reason">{{ draft.problems.get("items") }}</p>{% endif %}
 		<button class="button primary" name="do" value="save">Salvar rascunho</button>
 		<button class="button" name="do" value="total">Calcular total</button>

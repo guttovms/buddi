@@ -34,8 +34,8 @@ def test_a_sure_item_has_the_price_of_the_catalog() -> None:
         (("S1", None, "Parede"), Doubt.NO_QUANTITY, "Pintura de parede", 3000, None),
         (("S1", 90, "Parede, 80 metros"), Doubt.OTHER_QUANTITY, "Pintura de parede", 3000, None),
         (("S1", 50, "Teto, 50 metros"), Doubt.NOT_SAID, "Pintura de parede", 3000, None),
-        ((None, 2, "trocar 2 fechaduras"), Doubt.NOT_IN_CATALOG, "trocar 2 fechaduras", None, 2),
-        (("S7", 2, "trocar 2 fechaduras"), Doubt.UNKNOWN_SERVICE, "trocar 2 fechaduras", None, None),
+        ((None, 2, "trocar 2 fechaduras"), Doubt.NOT_IN_CATALOG, "Trocar 2 fechaduras", None, 2),
+        (("S7", 2, "trocar 2 fechaduras"), Doubt.UNKNOWN_SERVICE, "Trocar 2 fechaduras", None, None),
     ],
 )
 def test_the_part_in_doubt_stays_empty(

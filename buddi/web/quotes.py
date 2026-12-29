@@ -117,6 +117,10 @@ class Draft:
         )
 
     @property
+    def waiting(self) -> int:
+        return sum(line.reason is not None for line in self.lines)
+
+    @property
     def passages(self) -> list[tuple[int, tuple[str, str, str]]]:
         """The speech once for each item, split where the item was found."""
         found = ((index, around(self.speech, line.quote)) for index, line in enumerate(self.lines))

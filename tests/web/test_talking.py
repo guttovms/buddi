@@ -52,12 +52,13 @@ def test_a_speech_becomes_a_draft_with_the_prices_of_the_catalog(app: FastAPI, o
 def test_an_item_in_doubt_waits_for_a_person(app: FastAPI, office: Office) -> None:
     app.state.llm = Model(WALL, LOCK)
     form = fields(talk(office).text) | {"customer_id": str(office.customer)}
-    assert form["item_name"] == ["Pintura de parede", "trocar a fechadura"]
+    assert form["item_name"] == ["Pintura de parede", "Trocar a fechadura"]
     assert form["item_unit_price"] == ["R$\u00a030,00", ""]
 
     refused = office.browser.post("/orcamentos/novo", data=form)
     assert refused.status_code == 422
     assert "Não está no seu catálogo." in refused.text
+    assert "1 item espera você e ainda não está no total." in refused.text
     assert "<mark>trocar a fechadura</mark>" in refused.text
 
     form |= {
@@ -67,6 +68,7 @@ def test_an_item_in_doubt_waits_for_a_person(app: FastAPI, office: Office) -> No
     }
     resolved = office.browser.post("/orcamentos/novo", data=form | {"do": "total"}).text
     assert "Não está no seu catálogo." not in resolved
+    assert "no total." not in resolved
     assert "R$\u00a02.550,00" in resolved
     assert office.browser.post("/orcamentos/novo", data=form).status_code == 303
 

@@ -1,5 +1,6 @@
 import json
 from collections.abc import Callable, Sequence
+from pathlib import Path
 from typing import Any
 
 import anthropic
@@ -130,6 +131,15 @@ def test_the_api_receives_the_format() -> None:
 def test_the_api_tells_a_bad_answer_from_no_answer(response: httpx2.Response, error: type[Exception]) -> None:
     with pytest.raises(error):
         ask(api(lambda _: response))
+
+
+def test_the_api_without_credentials_is_unavailable(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_PROFILE"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("HOME", str(tmp_path))
+
+    with pytest.raises(Unavailable, match="authentication"):
+        ask(Api("claude-haiku-5-5", anthropic.Anthropic()))
 
 
 def test_asks_again_only_after_a_bad_answer() -> None:
