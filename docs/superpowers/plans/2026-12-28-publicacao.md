@@ -21,5 +21,5 @@
 - [x] **2. Licença MIT** e licença da fonte.
 - [x] **3. Imagens** das telas, em modo claro e escuro, com dados fictícios.
 - [x] **4. README** em inglês.
-- [ ] **5. Vídeo** com legendas, em português e em inglês.
-- [ ] **6. Revisão:** seguir o README em uma cópia limpa e conferir cada afirmação dele.
+- [x] **5. Vídeo** com narração e legendas, em português e em inglês.
+- [x] **6. Revisão:** seguir o README em uma cópia limpa e conferir cada afirmação dele.

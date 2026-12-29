@@ -2,6 +2,10 @@
 
 Ditou ("dictated" in Portuguese) is for people who paint, lay bricks or fix wiring for a living. They say what the job needs, and it becomes a quote that the customer approves through a link. Claude finds the services in what was said, code checks each one and takes the price from the catalog, and a person reviews it before anything is saved.
 
+**Watch the tour:** [English](docs/video/ditou-demo-en.mp4) · [Português](docs/video/ditou-demo-pt.mp4)
+
+*Less than a minute, with captions, made from screenshots of the demonstration. The narration is the author's voice, cloned with [ElevenLabs](https://elevenlabs.io). Another synthetic voice spoke the recording that the demonstration hears, and the part marked 3× is sped up.*
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/review-dark.png">
   <img src="docs/images/review-light.png" alt="A draft under review: the speech on the left, with one passage underlined, and the items on the right. The last item has no price because the catalog does not have it">

@@ -23,6 +23,7 @@ async function record(button) {
 		return;
 	} finally {
 		button.disabled = false;
+		button.focus();
 	}
 	const recorder = new MediaRecorder(sound, { audioBitsPerSecond: 32000 });
 	const start = Date.now();
