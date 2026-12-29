@@ -2,6 +2,7 @@ from fastapi import APIRouter, Request, Response
 
 from buddi import accounts
 from buddi.accounts import SESSION_LENGTH, EmailTaken, NewAccount, WrongCredentials
+from buddi.limits import TooMany
 from buddi.web.deps import COOKIE, Db, Form, Now
 from buddi.web.forms import Invalid, read
 from buddi.web.pages import redirect, render
@@ -16,7 +17,7 @@ def home() -> Response:
 
 @router.get("/entrar")
 def login_page(request: Request) -> Response:
-    return render(request, "login.html", form={}, wrong=False)
+    return render(request, "login.html", form={})
 
 
 @router.post("/entrar")
@@ -24,7 +25,10 @@ def log_in(request: Request, db: Db, now: Now, form: Form) -> Response:
     try:
         code = accounts.log_in(db, str(form.get("email", "")), str(form.get("password", "")), now)
     except WrongCredentials:
-        return render(request, "login.html", status=422, form=form, wrong=True)
+        return render(request, "login.html", status=422, form=form, problem="E-mail ou senha incorretos.")
+    except TooMany:
+        problem = "Muitas tentativas com este e-mail. Espere 15 minutos e tente de novo."
+        return render(request, "login.html", status=429, form=form, problem=problem)
     return _enter(request, code)
 
 

@@ -13,4 +13,6 @@ class Settings(BaseSettings):
     llm_provider: Literal["plan", "api"] = "plan"
     llm_model: Literal["sonnet", "haiku"] = "sonnet"
     anthropic_api_key: SecretStr | None = None
+    drafts_per_account: int = 50
+    drafts_in_all: int = 500
     speech_model: Literal["small", "large-v3-turbo"] = "large-v3-turbo"

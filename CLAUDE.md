@@ -61,6 +61,7 @@ These functions follow the same contract:
 - A `Suggestion` in doubt comes without the part in doubt. The form already refuses empty fields, and that is what holds the item.
 - `llm.py` has two providers behind `Llm`: `Plan` runs `claude` without tools, and `Api` uses the SDK. `InvalidAnswer` is asked again once, and `Unavailable` is not.
 - The routes in `talking.py` open their own short transactions, so none stays open while a model works.
+- `limits.take` counts in one database operation. Drafts and recordings have a limit for each account and another for all of them, in `Settings`, because anyone can create an account.
 - What people say is never stored or logged. `InvalidAnswer` can carry it, so its message stays out of the log.
 - Expected answers in `evals/cases` were approved before the instructions existed. When a model fails, change the instructions and never the answer. Do not adjust anything by looking at the `final` cases.
 
@@ -93,4 +94,4 @@ These functions follow the same contract:
 - Python stays on 3.14 while `onnxruntime`, needed for local transcription, has no build for 3.15.
 - On the same Mac, iCloud Drive copies files as `name 2.py` when many change at once, such as when changing branches. Git ignores them, but pytest still runs them.
 - `faster-whisper` 1.2.1 cannot open files with the current PyAV, so `listening.decode` does it.
-- Nothing limits password attempts or calls to the LLM yet. Both are required before this goes on the internet.
+- Someone who knows an email can lock its owner out for 15 minutes, because `limits` counts wrong passwords by email and not by network address.

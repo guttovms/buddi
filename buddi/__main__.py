@@ -1,9 +1,11 @@
 import logging
+from datetime import UTC, datetime
 
 import uvicorn
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
+from buddi import limits
 from buddi.db import migrate
 from buddi.listening import load
 from buddi.llm import connect
@@ -16,10 +18,13 @@ def main() -> None:
     settings = Settings()  # type: ignore[call-arg]
     engine = create_engine(settings.database_url)
     migrate(engine)
+    sessions = sessionmaker(engine, expire_on_commit=False)
+    with sessions.begin() as db:
+        limits.forget(db, datetime.now(UTC))
     listener = load(settings.speech_model)
     if listener is None:
         logging.warning("Recording is off. To turn it on: uv run python -m buddi.listening")
-    app = create_app(settings, sessionmaker(engine, expire_on_commit=False), connect(settings), listener)
+    app = create_app(settings, sessions, connect(settings), listener)
     # The access log of Uvicorn would write the code of each customer's link.
     uvicorn.run(app, port=settings.port, access_log=False, log_config=None)
 

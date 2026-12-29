@@ -1,5 +1,5 @@
 import logging
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
@@ -7,8 +7,9 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, StringConstraints
 from sqlalchemy.orm import Session, sessionmaker
 
-from buddi import catalog
+from buddi import catalog, limits
 from buddi.drafting import suggest
+from buddi.limits import TooMany
 from buddi.listening import LONGEST, Problem, Unusable
 from buddi.llm import LlmError, Unavailable
 from buddi.web.deps import Form, Now, signed_in
@@ -25,6 +26,7 @@ UNUSABLE = {
     Problem.UNREADABLE: "O navegador gravou em um formato que não consigo ler. Digite o serviço.",
 }
 NO_ANSWER = "O rascunho não pôde ser montado agora. Seu texto continua aqui: tente de novo ou preencha à mão."
+NO_MORE = "O limite de hoje para montar orçamentos pela fala acabou. Preencha à mão ou volte amanhã."
 NOTHING_FOUND = "Nenhum serviço foi encontrado neste texto. Diga o que será feito e a quantidade."
 
 
@@ -62,6 +64,10 @@ def draft(request: Request, sessions: Sessions, now: Now, form: Form) -> Respons
     if not services:
         return _page(request, sessions, now, typed, status=422)
     try:
+        _take(request, sessions, now, "draft")
+    except TooMany:
+        return _page(request, sessions, now, typed, notice=NO_MORE, status=429)
+    try:
         suggestions = suggest(request.app.state.llm, speech, services)
     except LlmError as error:
         log.warning("No draft: %s", error if isinstance(error, Unavailable) else "answers out of format")
@@ -83,9 +89,21 @@ def transcribe(
     if listener is None:
         raise HTTPException(404)
     try:
+        _take(request, sessions, now, "recording")
         return JSONResponse({"text": listener.transcribe(recording)})
+    except TooMany:
+        return JSONResponse({"problem": NO_MORE}, status_code=429)
     except Unusable as unusable:
         return JSONResponse({"problem": UNUSABLE[unusable.problem]}, status_code=422)
+
+
+def _take(request: Request, sessions: sessionmaker[Session], now: datetime, what: str) -> None:
+    """Anyone can create an account, so there is also a limit for all of them together."""
+    settings, day = request.app.state.settings, timedelta(days=1)
+    with sessions.begin() as db:
+        me = signed_in(request, db, now)
+        limits.take(db, f"{what}:{me.id}", settings.drafts_per_account, day, now)
+        limits.take(db, f"{what}:all", settings.drafts_in_all, day, now)
 
 
 def _page(

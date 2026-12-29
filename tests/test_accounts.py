@@ -6,7 +6,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from buddi import accounts
-from buddi.accounts import EmailTaken, NewAccount, WrongCredentials
+from buddi.accounts import LOGIN_ATTEMPTS, LOGIN_WINDOW, EmailTaken, NewAccount, WrongCredentials
+from buddi.limits import TooMany
 from buddi.models import Account, LoginSession
 
 NOW = datetime(2026, 12, 28, 15, 0, tzinfo=UTC)
@@ -94,3 +95,33 @@ def test_refuses_incomplete_data(wrong: dict[str, str]) -> None:
 
 def test_the_password_does_not_show_up_in_logs() -> None:
     assert PASSWORD not in repr(ana())
+
+
+def fail(db: Session, times: int, email: str = "ana@example.com") -> None:
+    for _ in range(times):
+        with pytest.raises(WrongCredentials):
+            accounts.log_in(db, email, "wrong password", NOW)
+
+
+def test_too_many_wrong_passwords_stop_even_the_right_one(db: Session) -> None:
+    accounts.sign_up(db, ana(), NOW)
+    fail(db, LOGIN_ATTEMPTS)
+
+    with pytest.raises(TooMany):
+        accounts.log_in(db, " ANA@example.com", PASSWORD, NOW)
+    assert accounts.log_in(db, "ana@example.com", PASSWORD, NOW + LOGIN_WINDOW)
+
+
+def test_the_right_password_clears_the_count(db: Session) -> None:
+    accounts.sign_up(db, ana(), NOW)
+    fail(db, LOGIN_ATTEMPTS - 1)
+    accounts.log_in(db, "ana@example.com", PASSWORD, NOW)
+
+    fail(db, LOGIN_ATTEMPTS)
+
+
+def test_an_unknown_email_is_limited_in_the_same_way(db: Session) -> None:
+    fail(db, LOGIN_ATTEMPTS, "nobody@example.com")
+
+    with pytest.raises(TooMany):
+        accounts.log_in(db, "nobody@example.com", PASSWORD, NOW)

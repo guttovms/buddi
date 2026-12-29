@@ -11,11 +11,14 @@ from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from buddi import limits
 from buddi.fields import Name, Short
 from buddi.models import Account, LoginSession, Logo
 
 SESSION_LENGTH = timedelta(days=30)
 LOGO_LIMIT = 512 * 1024
+LOGIN_ATTEMPTS = 10
+LOGIN_WINDOW = timedelta(minutes=15)
 
 _hasher = PasswordHasher()
 # Checked when the email is unknown, so that both failures take the same time.
@@ -67,6 +70,9 @@ def sign_up(db: Session, data: NewAccount, now: datetime) -> Account:
 
 
 def log_in(db: Session, email: str, password: str, now: datetime) -> str:
+    # Counted before the password is checked, and without storing emails that people mistype.
+    attempts = f"login:{_digest(_normal(email))}"
+    limits.take(db, attempts, LOGIN_ATTEMPTS, LOGIN_WINDOW, now)
     account = db.scalar(select(Account).where(Account.email == _normal(email)))
     try:
         _hasher.verify(account.password_hash if account else _NOBODY, password)
@@ -74,6 +80,7 @@ def log_in(db: Session, email: str, password: str, now: datetime) -> str:
         raise WrongCredentials from None
     if account is None:
         raise WrongCredentials
+    limits.give_back(db, attempts)
     return start_session(db, account.id, now)
 
 

@@ -73,6 +73,14 @@ class LoginSession(Base, kw_only=True):
     expires_at: Mapped[datetime]
 
 
+class Allowance(Base, kw_only=True):
+    __tablename__ = "allowance"
+
+    key: Mapped[str] = mapped_column(primary_key=True)
+    started_at: Mapped[datetime]
+    used: Mapped[int]
+
+
 class Service(Base, kw_only=True):
     __tablename__ = "service"
     __table_args__ = (CheckConstraint("unit_price >= 0", "unit_price"),)
