@@ -10,7 +10,7 @@ How well the models turn a speech into items of a quote, on 30 speeches that wer
 
 ## Limits
 
-- The speeches are invented and typed, not recorded, and they were written with the help of Claude, the same family of models that is measured here. Real speech is messier.
+- The 30 speeches are invented and typed, and they were written with the help of Claude, the same family of models that is measured here. Real speech is messier.
 - No mistake in 30 speeches does not mean that there are none: a model that fails in one of every ten speeches would still have about a 4% chance of getting all of them right.
 - The rounds repeat the same speeches. They show how much the answers vary, and they are not 90 speeches.
 - When the check blocks nothing, this measurement says nothing about how much the check helps.
@@ -79,3 +79,26 @@ Code at `ba32578`.
   - Round 1: S5 × ?, S9 × 2
   - Round 2: S5 × ?, S9 × 2
   - Round 3: S5 × ?, S9 × 2
+
+## Recorded speech
+
+Ten of the 30 speeches, chosen before any recording for being hard to hear, were read aloud by a person. Each model turned them into text on the machine, and claude-sonnet-5-6 read that text.
+
+- Numbers are not counted as wrong words, because "80" and "oitenta" are equal.
+- Words that the person read differently from the script also count as wrong. That is the likely reason when both models heard the same different words.
+- It is one person, in a quiet place, reading. It says little about other voices or about noise.
+- With synthetic voices, in tests that are not stored here, `small` changed or lost a quantity in 3 of 30 recordings, and `large-v3-turbo` in none of 10. A wrong quantity passes the check, so the default is the second one, although it takes about four times longer.
+
+### small
+
+- Words wrong: 25 of 134
+- Quantities misheard: 0
+- Items right: 21 of 21
+- Wrong items that pass the check: 0
+
+### large-v3-turbo
+
+- Words wrong: 17 of 134
+- Quantities misheard: 0
+- Items right: 21 of 21
+- Wrong items that pass the check: 0

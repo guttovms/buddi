@@ -19,6 +19,7 @@ uv run pytest tests/test_quotes.py -k revision  # part of one file
 uv run ruff format && uv run ruff check && uv run mypy
 uv run python -m buddi.listening                # downloads the model that hears recordings
 uv run python -m evals.run tuning sonnet        # calls the LLM; `final` only runs on committed code
+uv run python -m evals.listen small             # the same for the recordings in evals/recordings, not in git
 uv run python -m evals.report                   # rewrites evals/RESULTS.md from the stored answers
 ```
 

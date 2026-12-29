@@ -39,6 +39,11 @@ def spoken_cases() -> list[Case]:
     return [cases[name] for name in SPOKEN]
 
 
+def heard_by(speech_model: str) -> dict[str, Heard]:
+    lines = (RESULTS / f"recordings-{speech_model}.jsonl").read_text().splitlines()
+    return dict(zip(SPOKEN, map(Heard.model_validate_json, lines), strict=True))
+
+
 def wrong_words(said: str, heard: str) -> int:
     """How many words were changed, missed or invented. Numbers are left out: "80" and "oitenta" are equal."""
     before, after = _words(said), _words(heard)
