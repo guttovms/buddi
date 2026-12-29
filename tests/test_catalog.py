@@ -5,10 +5,10 @@ import pytest
 from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
-from buddi import catalog
-from buddi.catalog import CustomerData, CustomerInUse, ServiceData
-from buddi.errors import NotFound
-from buddi.models import Quote
+from ditou import catalog
+from ditou.catalog import CustomerData, CustomerInUse, ServiceData
+from ditou.errors import NotFound
+from ditou.models import Quote
 from tests.factories import new_account
 
 NOW = datetime(2026, 12, 28, 15, 0, tzinfo=UTC)

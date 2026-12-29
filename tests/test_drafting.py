@@ -4,9 +4,9 @@ from uuid import uuid4
 
 import pytest
 
-from buddi.core.speech import Doubt
-from buddi.drafting import Suggestion, around, suggest
-from buddi.models import Service
+from ditou.core.speech import Doubt
+from ditou.drafting import Suggestion, around, suggest
+from ditou.models import Service
 from evals.cases import load_cases
 from tests.factories import Model
 

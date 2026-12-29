@@ -6,9 +6,9 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
-from buddi.core.speech import numbers_in
-from buddi.listening import load
-from buddi.llm import MODELS, Plan, Twice
+from ditou.core.speech import numbers_in
+from ditou.listening import load
+from ditou.llm import MODELS, Plan, Twice
 from evals.cases import HERE, Case, load_cases
 from evals.metrics import Result, score
 from evals.run import RESULTS, answer
@@ -100,7 +100,7 @@ def main() -> None:
         raise SystemExit("\n".join(f"{name}: {case.speech}" for name, case in missing))
     listener = load(options.speech_model)
     if listener is None:
-        raise SystemExit(f"Run first: SPEECH_MODEL={options.speech_model} python -m buddi.listening")
+        raise SystemExit(f"Run first: SPEECH_MODEL={options.speech_model} python -m ditou.listening")
     llm = Twice(Plan(MODELS["sonnet"]))
     all_heard = {}
     for number, case in enumerate(spoken_cases(), 1):

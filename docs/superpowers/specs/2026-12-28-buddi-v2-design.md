@@ -2,6 +2,8 @@
 
 Data: 2026-12-28. Desenho geral aprovado; este documento detalha as decisões e é atualizado a cada etapa.
 
+Na última etapa o projeto passou a se chamar Ditou. Este documento e os planos das etapas 1 a 3 mantêm o nome antigo.
+
 ## 1. Objetivo
 
 Ajudar um prestador de serviço a transformar o que ele fala em um orçamento pronto para o cliente aprovar. Ele grava um áudio ou digita, o sistema monta o rascunho a partir do catálogo dele, e o cliente aprova por um link no celular.

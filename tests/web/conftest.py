@@ -8,12 +8,12 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session, sessionmaker
 
-from buddi import accounts, catalog, quotes
-from buddi.catalog import CustomerData, ServiceData
-from buddi.quotes import ItemData, QuoteData
-from buddi.settings import Settings
-from buddi.web.app import create_app
-from buddi.web.deps import COOKIE, clock
+from ditou import accounts, catalog, quotes
+from ditou.catalog import CustomerData, ServiceData
+from ditou.quotes import ItemData, QuoteData
+from ditou.settings import Settings
+from ditou.web.app import create_app
+from ditou.web.deps import COOKIE, clock
 from tests.factories import Model, new_account
 
 NOW = datetime(2026, 12, 28, 15, 0, tzinfo=UTC)
@@ -49,7 +49,7 @@ class Office:
 
 @pytest.fixture
 def app(sessions: sessionmaker[Session]) -> FastAPI:
-    settings = Settings(database_url="unused", public_url="https://buddi.example")
+    settings = Settings(database_url="unused", public_url="https://ditou.example")
     app = create_app(settings, sessions, Model(), None)
     app.dependency_overrides[clock] = lambda: NOW
     return app

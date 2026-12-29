@@ -1,6 +1,6 @@
 """Writes the expected answers in a page that a person can read and approve."""
 
-from buddi.core.brazil import number
+from ditou.core.brazil import number
 from evals.cases import HERE, Case, Expected, load_cases, load_catalog
 
 TYPES = {

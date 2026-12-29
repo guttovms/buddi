@@ -2,7 +2,7 @@ from decimal import Decimal
 
 import pytest
 
-from buddi.core.money import line_total
+from ditou.core.money import line_total
 
 
 @pytest.mark.parametrize(

@@ -9,11 +9,11 @@ from fastapi.testclient import TestClient
 from pydantic import BaseModel
 from sqlalchemy.orm import Session, sessionmaker
 
-from buddi import catalog
-from buddi.catalog import ServiceData
-from buddi.listening import Problem, Unusable
-from buddi.llm import InvalidAnswer, Unavailable
-from buddi.web.app import BODY_LIMIT, RECORDING_LIMIT
+from ditou import catalog
+from ditou.catalog import ServiceData
+from ditou.listening import Problem, Unusable
+from ditou.llm import InvalidAnswer, Unavailable
+from ditou.web.app import BODY_LIMIT, RECORDING_LIMIT
 from tests.factories import Model
 from tests.web.conftest import Office
 
@@ -199,3 +199,39 @@ def test_only_a_recording_can_be_large(visitor: TestClient) -> None:
     assert status("/orcamentos/transcrever", BODY_LIMIT + 1) == 303
     assert status("/orcamentos/transcrever", RECORDING_LIMIT + 1) == 413
     assert status("/orcamentos/falar", BODY_LIMIT + 1) == 413
+
+
+def test_the_model_is_not_called_after_the_limit_of_the_account(
+    app: FastAPI, office: Office, new_office: Callable[[], Office]
+) -> None:
+    app.state.llm = model = Model(WALL)
+    app.state.settings.drafts_per_account = 1
+    assert talk(office).status_code == 200
+    model.content = ""
+
+    refused = talk(office)
+
+    assert refused.status_code == 429
+    assert SPEECH in refused.text
+    assert model.content == ""
+    assert talk(new_office()).status_code == 200
+
+
+def test_there_is_a_limit_for_all_accounts_together(
+    app: FastAPI, office: Office, new_office: Callable[[], Office]
+) -> None:
+    app.state.llm = Model(WALL)
+    app.state.settings.drafts_in_all = 1
+
+    assert talk(office).status_code == 200
+    assert talk(new_office()).status_code == 429
+
+
+def test_recordings_have_a_limit_too(app: FastAPI, office: Office) -> None:
+    app.state.listener = Ear(SPEECH)
+    app.state.settings.drafts_per_account = 1
+    office.browser.post("/orcamentos/transcrever", content=b"sound")
+
+    refused = office.browser.post("/orcamentos/transcrever", content=b"sound")
+
+    assert (refused.status_code, "problem" in refused.json()) == (429, True)

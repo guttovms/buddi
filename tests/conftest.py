@@ -5,8 +5,8 @@ import pytest
 from sqlalchemy import Engine, create_engine, text
 from sqlalchemy.orm import Session, sessionmaker
 
-from buddi.db import migrate
-from buddi.models import Base
+from ditou.db import migrate
+from ditou.models import Base
 
 # Inside a Docker virtual machine, such as Colima, the socket is not where the host sees it.
 os.environ.setdefault("TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE", "/var/run/docker.sock")

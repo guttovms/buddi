@@ -2,7 +2,7 @@ from collections import Counter
 
 import pytest
 
-from buddi.core.speech import Doubt, check
+from ditou.core.speech import Doubt, check
 from evals.cases import HERE, Case, load_cases, load_catalog
 from evals.review import page
 

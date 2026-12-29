@@ -5,7 +5,7 @@ from uuid import uuid4
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-from buddi.models import Account
+from ditou.models import Account
 
 
 def new_account(db: Session) -> Account:

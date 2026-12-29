@@ -119,7 +119,7 @@ def test_sends_and_shares(office: Office) -> None:
     page = office.browser.get(f"{url}?aviso=link").text
     assert "Link gerado. Agora envie para o cliente." in page
     assert "https://wa.me/5548999990000?text=Ol%C3%A1%2C%20Rafael" in page
-    assert re.search(r'value="https://buddi\.example/o/[\w-]{43}"', page)
+    assert re.search(r'value="https://ditou\.example/o/[\w-]{43}"', page)
     assert "até 07/01/2027" in page
     assert office.browser.get(f"{url}/editar").status_code == 303
 

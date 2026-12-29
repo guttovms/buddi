@@ -3,7 +3,7 @@ from itertools import product
 
 import pytest
 
-from buddi.core.status import Actor, Change, NotAllowed, Status, after, expires_at
+from ditou.core.status import Actor, Change, NotAllowed, Status, after, expires_at
 
 ALLOWED = {
     (Status.DRAFT, Change.SEND): Status.SENT,

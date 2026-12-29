@@ -1,5 +1,7 @@
 from fastapi.testclient import TestClient
 
+from ditou.accounts import LOGIN_ATTEMPTS
+
 ANA = {"business_name": "Ana Pinturas", "email": "ana@example.com", "password": "uma senha longa"}
 
 
@@ -42,3 +44,12 @@ def test_wrong_password_and_unknown_email_look_the_same(visitor: TestClient) -> 
 
     assert wrong.status_code == unknown.status_code == 422
     assert wrong.text.replace(ANA["email"], "") == unknown.text.replace("bia@example.com", "")
+
+
+def test_too_many_wrong_passwords_are_refused_and_counted(visitor: TestClient) -> None:
+    wrong = {"email": "nobody@example.com", "password": "wrong password"}
+
+    codes = [visitor.post("/entrar", data=wrong).status_code for _ in range(LOGIN_ATTEMPTS + 1)]
+
+    assert codes == [422] * LOGIN_ATTEMPTS + [429]
+    assert "Espere 15 minutos" in visitor.post("/entrar", data=wrong).text

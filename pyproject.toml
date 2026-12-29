@@ -1,5 +1,5 @@
 [project]
-name = "buddi"
+name = "ditou"
 version = "2.0.0"
 description = "Turns what a tradesperson says into a quote the customer can approve"
 readme = "README.md"
@@ -34,7 +34,7 @@ ignore = ["TRY003", "RUF001"]
 
 [tool.mypy]
 strict = true
-packages = ["buddi", "evals", "tests"]
+packages = ["ditou", "evals", "tests"]
 
 [[tool.mypy.overrides]]
 module = "faster_whisper"
@@ -47,7 +47,7 @@ addopts = "-ra --strict-markers"
 filterwarnings = ["error"]
 
 [tool.alembic]
-script_location = "%(here)s/buddi/migrations"
+script_location = "%(here)s/ditou/migrations"
 prepend_sys_path = ["."]
 
 [dependency-groups]

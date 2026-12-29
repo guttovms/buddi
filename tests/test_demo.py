@@ -3,9 +3,9 @@ from datetime import UTC, datetime
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from buddi import demo, quotes
-from buddi.core.status import Situation
-from buddi.models import Account
+from ditou import demo, quotes
+from ditou.core.status import Situation
+from ditou.models import Account
 
 
 def test_the_demonstration_has_every_situation(db: Session) -> None:

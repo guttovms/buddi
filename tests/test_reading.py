@@ -1,8 +1,8 @@
 import json
 from decimal import Decimal
 
-from buddi.core.speech import Doubt
-from buddi.reading import Offer, read_speech
+from ditou.core.speech import Doubt
+from ditou.reading import Offer, read_speech
 from tests.factories import Model
 
 CATALOG = {"S1": Offer("Pintura de parede", "m²", ""), "S2": Offer("Massa corrida", "m²", "Com lixamento.")}

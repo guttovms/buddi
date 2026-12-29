@@ -6,12 +6,12 @@ import pytest
 from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
-from buddi import catalog, quotes
-from buddi.catalog import CustomerData
-from buddi.core.status import Actor, NotAllowed, Situation, Status
-from buddi.errors import NotFound, Reason, Refused
-from buddi.models import Quote
-from buddi.quotes import ItemData, QuoteData
+from ditou import catalog, quotes
+from ditou.catalog import CustomerData
+from ditou.core.status import Actor, NotAllowed, Situation, Status
+from ditou.errors import NotFound, Reason, Refused
+from ditou.models import Quote
+from ditou.quotes import ItemData, QuoteData
 from tests.factories import new_account
 
 NOW = datetime(2026, 12, 28, 15, 0, tzinfo=UTC)

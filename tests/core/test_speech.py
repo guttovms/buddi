@@ -2,7 +2,7 @@ from decimal import Decimal
 
 import pytest
 
-from buddi.core.speech import Claim, Doubt, check, numbers_in
+from ditou.core.speech import Claim, Doubt, check, numbers_in
 
 SERVICES = {"S1", "S2"}
 
