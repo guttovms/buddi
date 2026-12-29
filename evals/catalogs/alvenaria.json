@@ -1,0 +1,56 @@
+[
+  {
+    "code": "S1",
+    "name": "Assentamento de piso",
+    "unit": "m²",
+    "description": "Cerâmica ou porcelanato."
+  },
+  {
+    "code": "S2",
+    "name": "Assentamento de azulejo",
+    "unit": "m²",
+    "description": "Parede de cozinha ou banheiro."
+  },
+  {
+    "code": "S3",
+    "name": "Contrapiso",
+    "unit": "m²",
+    "description": ""
+  },
+  {
+    "code": "S4",
+    "name": "Reboco",
+    "unit": "m²",
+    "description": ""
+  },
+  {
+    "code": "S5",
+    "name": "Levantar parede",
+    "unit": "m²",
+    "description": "Tijolo ou bloco, sem reboco."
+  },
+  {
+    "code": "S6",
+    "name": "Rejunte",
+    "unit": "m²",
+    "description": ""
+  },
+  {
+    "code": "S7",
+    "name": "Assentamento de rodapé",
+    "unit": "metro",
+    "description": ""
+  },
+  {
+    "code": "S8",
+    "name": "Demolição",
+    "unit": "m²",
+    "description": "Quebra de piso, azulejo ou parede."
+  },
+  {
+    "code": "S9",
+    "name": "Retirada de entulho",
+    "unit": "caçamba",
+    "description": ""
+  }
+]

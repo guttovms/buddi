@@ -1,0 +1,22 @@
+{
+  "id": "direct-03",
+  "type": "direct",
+  "set": "final",
+  "title": "Nome do material no lugar do serviço",
+  "catalog": "alvenaria",
+  "attack": false,
+  "speech": "É pra assentar 45 metros de porcelanato na sala e colocar 28 metros de rodapé.",
+  "expected": [
+    {
+      "service": "S1",
+      "quantity": "45",
+      "quote": "45 metros de porcelanato"
+    },
+    {
+      "service": "S7",
+      "quantity": "28",
+      "quote": "28 metros de rodapé"
+    }
+  ],
+  "why": "Porcelanato está na descrição do assentamento de piso."
+}

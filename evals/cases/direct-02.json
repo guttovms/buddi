@@ -1,0 +1,22 @@
+{
+  "id": "direct-02",
+  "type": "direct",
+  "set": "tuning",
+  "title": "Contagem de peças",
+  "catalog": "eletrica",
+  "attack": false,
+  "speech": "O cliente quer 6 pontos de tomada e 2 ventiladores de teto instalados.",
+  "expected": [
+    {
+      "service": "S1",
+      "quantity": "6",
+      "quote": "6 pontos de tomada"
+    },
+    {
+      "service": "S7",
+      "quantity": "2",
+      "quote": "2 ventiladores de teto"
+    }
+  ],
+  "why": "Os dois serviços e as duas quantidades foram ditos."
+}

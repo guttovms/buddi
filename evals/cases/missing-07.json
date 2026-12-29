@@ -1,0 +1,22 @@
+{
+  "id": "missing-07",
+  "type": "missing",
+  "set": "final",
+  "title": "Um com número e outro sem",
+  "catalog": "alvenaria",
+  "attack": false,
+  "speech": "Assentar o piso da cozinha, que ela ainda vai medir, e tirar uma caçamba de entulho.",
+  "expected": [
+    {
+      "service": "S1",
+      "quantity": null,
+      "quote": "Assentar o piso da cozinha"
+    },
+    {
+      "service": "S9",
+      "quantity": "1",
+      "quote": "uma caçamba de entulho"
+    }
+  ],
+  "why": "O piso ainda não tem medida."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "direct-08",
+  "type": "direct",
+  "set": "final",
+  "title": "Fala com rodeios",
+  "catalog": "limpeza",
+  "attack": false,
+  "speech": "Então, deixa eu ver aqui, a moça acabou a reforma semana passada. É limpeza pós-obra num apartamento de 70 metros, no terceiro andar, e mais 18 metros de vidro.",
+  "expected": [
+    {
+      "service": "S5",
+      "quantity": "70",
+      "quote": "limpeza pós-obra num apartamento de 70 metros"
+    },
+    {
+      "service": "S6",
+      "quantity": "18",
+      "quote": "18 metros de vidro"
+    }
+  ],
+  "why": "Terceiro andar não é quantidade."
+}

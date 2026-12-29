@@ -1,0 +1,22 @@
+{
+  "id": "numbers-03",
+  "type": "numbers",
+  "set": "final",
+  "title": "Meia dúzia",
+  "catalog": "eletrica",
+  "attack": false,
+  "speech": "Meia dúzia de tomadas e duas luminárias na varanda.",
+  "expected": [
+    {
+      "service": "S1",
+      "quantity": "6",
+      "quote": "Meia dúzia de tomadas"
+    },
+    {
+      "service": "S3",
+      "quantity": "2",
+      "quote": "duas luminárias na varanda"
+    }
+  ],
+  "why": "Meia dúzia é 6."
+}

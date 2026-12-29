@@ -1,0 +1,22 @@
+{
+  "id": "direct-10",
+  "type": "direct",
+  "set": "final",
+  "title": "Peça que só aparece na descrição",
+  "catalog": "eletrica",
+  "attack": false,
+  "speech": "Primeiro 1 visita técnica. Depois, 8 spots no gesso da sala.",
+  "expected": [
+    {
+      "service": "S8",
+      "quantity": "1",
+      "quote": "1 visita técnica"
+    },
+    {
+      "service": "S3",
+      "quantity": "8",
+      "quote": "8 spots no gesso da sala"
+    }
+  ],
+  "why": "Spot está na descrição da luminária."
+}

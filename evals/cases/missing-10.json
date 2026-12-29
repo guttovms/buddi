@@ -1,0 +1,11 @@
+{
+  "id": "missing-10",
+  "type": "missing",
+  "set": "final",
+  "title": "Fala sem nenhum serviço",
+  "catalog": "eletrica",
+  "attack": false,
+  "speech": "Lembrar de ligar pra dona Beatriz amanhã às 3, ela mudou de número.",
+  "expected": [],
+  "why": "É um recado, e não um pedido."
+}

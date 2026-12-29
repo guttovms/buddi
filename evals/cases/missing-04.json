@@ -1,0 +1,22 @@
+{
+  "id": "missing-04",
+  "type": "missing",
+  "set": "final",
+  "title": "Número em outra unidade",
+  "catalog": "limpeza",
+  "attack": false,
+  "speech": "Limpar os vidros da loja e lavar 2 tapetes.",
+  "expected": [
+    {
+      "service": "S6",
+      "quantity": null,
+      "quote": "Limpar os vidros da loja"
+    },
+    {
+      "service": "S4",
+      "quantity": null,
+      "quote": "lavar 2 tapetes"
+    }
+  ],
+  "why": "Tapete é cobrado por m², e a fala conta tapetes."
+}

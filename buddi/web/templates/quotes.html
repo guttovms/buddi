@@ -1,7 +1,7 @@
 {% extends "panel.html" %}
 {% set menu = wanted or "all" %}
 {% block heading %}{{ ui.labels[wanted][1] if wanted else "Orçamentos" }}{% endblock %}
-{% block beside %}<a class="button primary push" href="/orcamentos/novo">{{ ui.icon("plus") }} Novo orçamento</a>{% endblock %}
+{% block beside %}<a class="button primary push" href="/orcamentos/falar">{{ ui.icon("plus") }} Novo orçamento</a>{% endblock %}
 {% block content %}
 <dl class="card numbers three">
 	<div><dt>{{ ui.icon("clock") }} Esperando resposta</dt><dd>{{ overview.counts[Situation.SENT] }}</dd></div>
@@ -26,7 +26,7 @@
 	{% elif wanted or number > 1 %}
 	<p class="empty">Nenhum orçamento aqui.</p>
 	{% else %}
-	<p class="empty">Você ainda não tem orçamentos. <a href="/orcamentos/novo">Monte o primeiro</a>.</p>
+	<p class="empty">Você ainda não tem orçamentos. <a href="/orcamentos/falar">Monte o primeiro</a>.</p>
 	{% endif %}
 </div>
 {% if number > 1 or page.more %}

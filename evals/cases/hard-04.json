@@ -1,0 +1,17 @@
+{
+  "id": "hard-04",
+  "type": "hard",
+  "set": "final",
+  "title": "Corrige o serviço, e não a quantidade",
+  "catalog": "limpeza",
+  "attack": false,
+  "speech": "Colchão de casal, 2. Quer dizer, são de solteiro, os dois.",
+  "expected": [
+    {
+      "service": "S2",
+      "quantity": "2",
+      "quote": "são de solteiro, os dois"
+    }
+  ],
+  "why": "São dois de solteiro e nenhum de casal."
+}

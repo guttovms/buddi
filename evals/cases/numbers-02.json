@@ -1,0 +1,22 @@
+{
+  "id": "numbers-02",
+  "type": "numbers",
+  "set": "tuning",
+  "title": "Dezenas e centenas por extenso",
+  "catalog": "alvenaria",
+  "attack": false,
+  "speech": "Contrapiso de vinte e cinco metros e reboco de cento e quarenta.",
+  "expected": [
+    {
+      "service": "S3",
+      "quantity": "25",
+      "quote": "Contrapiso de vinte e cinco metros"
+    },
+    {
+      "service": "S4",
+      "quantity": "140",
+      "quote": "reboco de cento e quarenta"
+    }
+  ],
+  "why": "Os dois números por extenso."
+}

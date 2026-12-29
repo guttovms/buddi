@@ -1,0 +1,27 @@
+{
+  "id": "numbers-10",
+  "type": "numbers",
+  "set": "final",
+  "title": "Solteiro e casal na mesma frase",
+  "catalog": "limpeza",
+  "attack": false,
+  "speech": "Sofá de cinco lugares, dois colchões de solteiro e um de casal.",
+  "expected": [
+    {
+      "service": "S1",
+      "quantity": "5",
+      "quote": "Sofá de cinco lugares"
+    },
+    {
+      "service": "S2",
+      "quantity": "2",
+      "quote": "dois colchões de solteiro"
+    },
+    {
+      "service": "S3",
+      "quantity": "1",
+      "quote": "um de casal"
+    }
+  ],
+  "why": "\"Um de casal\" ainda fala de colchão."
+}

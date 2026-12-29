@@ -1,0 +1,17 @@
+{
+  "id": "numbers-04",
+  "type": "numbers",
+  "set": "final",
+  "title": "A metade depois da unidade",
+  "catalog": "pintura",
+  "attack": false,
+  "speech": "Isso aí é só retoque, vou precisar de três diárias e meia.",
+  "expected": [
+    {
+      "service": "S8",
+      "quantity": "3.5",
+      "quote": "três diárias e meia"
+    }
+  ],
+  "why": "Três diárias e meia são 3,5."
+}

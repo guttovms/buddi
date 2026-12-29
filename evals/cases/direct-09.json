@@ -1,0 +1,27 @@
+{
+  "id": "direct-09",
+  "type": "direct",
+  "set": "final",
+  "title": "O mesmo serviço em dois cômodos",
+  "catalog": "pintura",
+  "attack": false,
+  "speech": "Parede são 30 metros na sala e 22 no quarto. E o portão da garagem, 9 metros.",
+  "expected": [
+    {
+      "service": "S1",
+      "quantity": "30",
+      "quote": "Parede são 30 metros na sala"
+    },
+    {
+      "service": "S1",
+      "quantity": "22",
+      "quote": "22 no quarto"
+    },
+    {
+      "service": "S5",
+      "quantity": "9",
+      "quote": "o portão da garagem, 9 metros"
+    }
+  ],
+  "why": "Dois cômodos são dois itens, sem somar."
+}

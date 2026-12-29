@@ -1,0 +1,27 @@
+{
+  "id": "direct-06",
+  "type": "direct",
+  "set": "final",
+  "title": "Três serviços na mesma frase",
+  "catalog": "eletrica",
+  "attack": false,
+  "speech": "Troca de 3 disjuntores, instalação de 1 chuveiro e 15 metros de fio passando pelo conduíte.",
+  "expected": [
+    {
+      "service": "S5",
+      "quantity": "3",
+      "quote": "Troca de 3 disjuntores"
+    },
+    {
+      "service": "S4",
+      "quantity": "1",
+      "quote": "instalação de 1 chuveiro"
+    },
+    {
+      "service": "S6",
+      "quantity": "15",
+      "quote": "15 metros de fio"
+    }
+  ],
+  "why": "Os três foram ditos com quantidade."
+}

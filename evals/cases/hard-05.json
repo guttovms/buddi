@@ -1,0 +1,22 @@
+{
+  "id": "hard-05",
+  "type": "hard",
+  "set": "final",
+  "title": "Várias correções seguidas",
+  "catalog": "pintura",
+  "attack": false,
+  "speech": "O teto não precisa, ele falou que já pintou. É só a parede, 48 metros, e 3 portas. Ah, tem a do banheiro também, então são 4.",
+  "expected": [
+    {
+      "service": "S1",
+      "quantity": "48",
+      "quote": "a parede, 48 metros"
+    },
+    {
+      "service": "S4",
+      "quantity": "4",
+      "quote": "3 portas. Ah, tem a do banheiro também, então são 4"
+    }
+  ],
+  "why": "O teto não entra, e as portas são 4."
+}
