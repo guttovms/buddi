@@ -9,11 +9,11 @@ from fastapi.testclient import TestClient
 from pydantic import BaseModel
 from sqlalchemy.orm import Session, sessionmaker
 
-from buddi import catalog
-from buddi.catalog import ServiceData
-from buddi.listening import Problem, Unusable
-from buddi.llm import InvalidAnswer, Unavailable
-from buddi.web.app import BODY_LIMIT, RECORDING_LIMIT
+from ditou import catalog
+from ditou.catalog import ServiceData
+from ditou.listening import Problem, Unusable
+from ditou.llm import InvalidAnswer, Unavailable
+from ditou.web.app import BODY_LIMIT, RECORDING_LIMIT
 from tests.factories import Model
 from tests.web.conftest import Office
 

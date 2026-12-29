@@ -1,4 +1,4 @@
-# Buddi
+# Ditou
 
 Turns what a tradesperson says into a quote that the customer can approve on a phone.
 
@@ -12,8 +12,8 @@ You need [uv](https://docs.astral.sh/uv/) and Docker running.
 cp .env.example .env
 docker compose up -d --wait
 uv sync
-uv run python -m buddi.demo   # a fictional business, with a quote in every situation
-uv run python -m buddi        # http://localhost:8000
+uv run python -m ditou.demo   # a fictional business, with a quote in every situation
+uv run python -m ditou        # http://localhost:8000
 ```
 
 The demonstration account is `demo@example.com`, with the password `demonstracao`. The screens are in Portuguese.
@@ -31,7 +31,7 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 Recording needs one more download, of the model that turns sound into text on your own machine (1.6 GB):
 
 ```bash
-uv run python -m buddi.listening
+uv run python -m ditou.listening
 ```
 
 ## Run the tests

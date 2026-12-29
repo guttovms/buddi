@@ -7,7 +7,7 @@ import av
 import numpy as np
 import pytest
 
-from buddi.listening import LONGEST, SAMPLE_RATE, Problem, Unusable, Whisper, decode, load
+from ditou.listening import LONGEST, SAMPLE_RATE, Problem, Unusable, Whisper, decode, load
 
 
 def recording(container: str = "webm", codec: str = "libopus", seconds: float = 1) -> bytes:

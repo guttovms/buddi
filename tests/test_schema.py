@@ -6,8 +6,8 @@ from sqlalchemy import Engine
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from buddi.db import alembic_config
-from buddi.models import Account, Customer, Quote
+from ditou.db import alembic_config
+from ditou.models import Account, Customer, Quote
 
 NOW = datetime(2026, 12, 28, 15, 0, tzinfo=UTC)
 

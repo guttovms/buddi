@@ -5,11 +5,11 @@ from uuid import UUID
 import pytest
 from sqlalchemy.orm import Session
 
-from buddi import catalog, quotes
-from buddi.catalog import CustomerData
-from buddi.core.status import Situation
-from buddi.models import Quote
-from buddi.quotes import ItemData, QuoteData
+from ditou import catalog, quotes
+from ditou.catalog import CustomerData
+from ditou.core.status import Situation
+from ditou.models import Quote
+from ditou.quotes import ItemData, QuoteData
 from tests.factories import new_account
 
 NOW = datetime(2026, 12, 28, 15, 0, tzinfo=UTC)

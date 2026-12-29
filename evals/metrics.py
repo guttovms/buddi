@@ -5,7 +5,7 @@ from decimal import Decimal
 
 from pydantic import BaseModel
 
-from buddi.core.speech import Doubt, check
+from ditou.core.speech import Doubt, check
 from evals.cases import Case, Expected, load_catalog
 
 BLOCKED = {Doubt.NOT_SAID, Doubt.UNKNOWN_SERVICE, Doubt.OTHER_QUANTITY}

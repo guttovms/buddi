@@ -12,12 +12,12 @@ import pytest
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from buddi import accounts, catalog, quotes
-from buddi.catalog import CustomerData, ServiceData
-from buddi.core.status import Status
-from buddi.errors import NotFound
-from buddi.models import Base
-from buddi.quotes import ItemData, QuoteData
+from ditou import accounts, catalog, quotes
+from ditou.catalog import CustomerData, ServiceData
+from ditou.core.status import Status
+from ditou.errors import NotFound
+from ditou.models import Base
+from ditou.quotes import ItemData, QuoteData
 from tests.factories import new_account
 
 NOW = datetime(2026, 12, 28, 15, 0, tzinfo=UTC)
@@ -114,7 +114,7 @@ def test_a_draft_does_not_take_a_customer_of_another_account(db: Session, ana: A
 
 def test_every_operation_of_an_account_is_in_this_file() -> None:
     def operations(module: ModuleType) -> set[str]:
-        name = module.__name__.removeprefix("buddi.")
+        name = module.__name__.removeprefix("ditou.")
         return {
             f"{name}.{function}"
             for function, value in inspect.getmembers(module, inspect.isfunction)

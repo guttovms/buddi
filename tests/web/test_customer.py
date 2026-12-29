@@ -4,7 +4,7 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from buddi.web.deps import clock
+from ditou.web.deps import clock
 from tests.web.conftest import NOW, Office
 
 

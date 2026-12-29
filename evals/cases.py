@@ -5,8 +5,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
-from buddi.core.speech import Claim
-from buddi.reading import Offer
+from ditou.core.speech import Claim
+from ditou.reading import Offer
 
 HERE = Path(__file__).parent
 

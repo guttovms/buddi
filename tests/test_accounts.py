@@ -5,10 +5,10 @@ from pydantic import ValidationError
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from buddi import accounts
-from buddi.accounts import LOGIN_ATTEMPTS, LOGIN_WINDOW, EmailTaken, NewAccount, WrongCredentials
-from buddi.limits import TooMany
-from buddi.models import Account, LoginSession
+from ditou import accounts
+from ditou.accounts import LOGIN_ATTEMPTS, LOGIN_WINDOW, EmailTaken, NewAccount, WrongCredentials
+from ditou.limits import TooMany
+from ditou.models import Account, LoginSession
 
 NOW = datetime(2026, 12, 28, 15, 0, tzinfo=UTC)
 PASSWORD = "correct horse battery"

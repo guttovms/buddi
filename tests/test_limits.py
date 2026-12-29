@@ -4,9 +4,9 @@ from datetime import UTC, datetime, timedelta
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, sessionmaker
 
-from buddi import limits
-from buddi.limits import TooMany
-from buddi.models import Allowance
+from ditou import limits
+from ditou.limits import TooMany
+from ditou.models import Allowance
 
 NOW = datetime(2026, 12, 28, 15, 0, tzinfo=UTC)
 WINDOW = timedelta(minutes=15)

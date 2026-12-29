@@ -3,7 +3,7 @@ from decimal import Decimal
 
 import pytest
 
-from buddi.core import brazil
+from ditou.core import brazil
 
 
 @pytest.mark.parametrize(

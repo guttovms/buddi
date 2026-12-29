@@ -8,8 +8,8 @@ from time import perf_counter
 
 from pydantic import BaseModel
 
-from buddi.llm import MODELS, InvalidAnswer, Llm, Plan, Twice
-from buddi.reading import read_speech
+from ditou.llm import MODELS, InvalidAnswer, Llm, Plan, Twice
+from ditou.reading import read_speech
 from evals.cases import HERE, Case, Expected, load_cases, load_catalog
 from evals.metrics import Result, describe
 
@@ -17,9 +17,9 @@ AT_ONCE = 3
 ROUNDS = {"tuning": 1, "final": 3}
 RESULTS = HERE / "results"
 MEASURED = (
-    "buddi/llm.py",
-    "buddi/reading.py",
-    "buddi/core/speech.py",
+    "ditou/llm.py",
+    "ditou/reading.py",
+    "ditou/core/speech.py",
     "evals/cases",
     "evals/catalogs",
     "evals/metrics.py",

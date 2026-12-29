@@ -8,7 +8,7 @@ import httpx2
 import pytest
 from pydantic import BaseModel
 
-from buddi.llm import Api, InvalidAnswer, Llm, Plan, Twice, Unavailable, run_claude
+from ditou.llm import Api, InvalidAnswer, Llm, Plan, Twice, Unavailable, run_claude
 
 
 class Color(BaseModel):

@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from buddi.accounts import LOGIN_ATTEMPTS
+from ditou.accounts import LOGIN_ATTEMPTS
 
 ANA = {"business_name": "Ana Pinturas", "email": "ana@example.com", "password": "uma senha longa"}
 

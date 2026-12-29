@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ self.heading()|striptags|trim }} · Ditou{% endblock %}
+{% macro item(href, icon, name, count=None, current=False) %}
+<a class="item" href="{{ href }}"{% if current %} aria-current="page"{% endif %}>{{ ui.icon(icon) }} {{ name }}{% if count is not none %} <b>{{ count }}</b>{% endif %}</a>
+{% endmacro %}
+{% block body %}
+<body class="shell">
+<header class="sidebar">
+	<a class="brand" href="/orcamentos">{{ ui.mark() }} Ditou</a>
+	<nav aria-label="Orçamentos">
+		<small>Orçamentos</small>
+		{{ item("/orcamentos", "inbox", "Todos", overview.counts.values()|sum, menu == "all") }}
+		{% for situation, slug in slugs.items() %}
+		{{ item("/orcamentos?situacao=" ~ slug, ui.labels[situation][2], ui.labels[situation][1], overview.counts[situation], menu == situation) }}
+		{% endfor %}
+	</nav>
+	<nav aria-label="Cadastros">
+		<small>Cadastros</small>
+		{{ item("/servicos", "wrench", "Serviços", none, menu == "services") }}
+		{{ item("/clientes", "users", "Clientes", none, menu == "customers") }}
+		{{ item("/negocio", "store", "Meu negócio", none, menu == "business") }}
+	</nav>
+	<div class="foot">
+		<button class="item" type="button" data-toggle-theme hidden>{{ ui.icon("sun-moon") }} Aparência</button>
+		<form method="post" action="/sair"><button class="item">{{ ui.icon("log-out") }} Sair</button></form>
+	</div>
+</header>
+<main class="content">
+	{% block back %}{% endblock %}
+	<div class="heading">
+		<h1>{% block heading %}{% endblock %}</h1>
+		{% block beside %}{% endblock %}
+	</div>
+	{% if notice %}<p class="notice" role="status">{{ notice }}</p>{% endif %}
+	{% block content %}{% endblock %}
+</main>
+</body>
+{% endblock %}

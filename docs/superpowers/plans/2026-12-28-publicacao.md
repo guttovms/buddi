@@ -1,6 +1,6 @@
-# Buddi v2, etapa 4: publicação. Plano de implementação
+# Ditou, etapa 4: publicação. Plano de implementação
 
-**Objetivo:** quem abre o repositório entende em um minuto o que o Buddi faz, o que foi provado e o que não foi, e consegue rodar seguindo só o README.
+**Objetivo:** quem abre o repositório entende em um minuto o que o Ditou faz, o que foi provado e o que não foi, e consegue rodar seguindo só o README.
 
 **Documento de origem:** `docs/superpowers/specs/2026-12-28-buddi-v2-design.md`, seções 1, 11 e 14
 

@@ -3,9 +3,9 @@ from uuid import UUID
 import pytest
 from sqlalchemy.orm import Session
 
-from buddi import accounts
-from buddi.accounts import BusinessData, InvalidLogo
-from buddi.models import Account
+from ditou import accounts
+from ditou.accounts import BusinessData, InvalidLogo
+from ditou.models import Account
 from tests.factories import new_account
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"0" * 20

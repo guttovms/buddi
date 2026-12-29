@@ -2,22 +2,22 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Buddi turns what a tradesperson says into a quote that the customer approves through a link. It is a portfolio project in Python, rebuilt from a Next.js and Supabase version that is only in the history of `main`. Code, commits and README are in English; screens, URLs and the documents in `docs/superpowers` are in pt-BR.
+Ditou turns what a tradesperson says into a quote that the customer approves through a link. It is a portfolio project in Python, rebuilt from a Next.js and Supabase version that is only in the history of `main`. Code, commits and README are in English; screens, URLs and the documents in `docs/superpowers` are in pt-BR.
 
-The design is in `docs/superpowers/specs`, and each stage has a plan in `docs/superpowers/plans`.
+The design is in `docs/superpowers/specs`, and each stage has a plan in `docs/superpowers/plans`. The project was called Buddi until the last stage, and the older documents and commits still say so.
 
 ## Commands
 
 ```bash
 uv sync
 docker compose up -d --wait                     # the database of `.env.example`
-uv run python -m buddi.demo                     # demonstration account and quotes
-uv run python -m buddi                          # http://localhost:8000, applies the migrations
+uv run python -m ditou.demo                     # demonstration account and quotes
+uv run python -m ditou                          # http://localhost:8000, applies the migrations
 uv run pytest                                   # needs Docker running
 uv run pytest tests/core                        # rules only, without Docker
 uv run pytest tests/test_quotes.py -k revision  # part of one file
 uv run ruff format && uv run ruff check && uv run mypy
-uv run python -m buddi.listening                # downloads the model that hears recordings
+uv run python -m ditou.listening                # downloads the model that hears recordings
 uv run python -m evals.run tuning sonnet        # calls the LLM; `final` only runs on committed code
 uv run python -m evals.listen small             # the same for the recordings in evals/recordings, not in git
 uv run python -m evals.report                   # rewrites evals/RESULTS.md from the stored answers
@@ -33,7 +33,7 @@ uv run alembic check                            # do the migrations match the mo
 
 ## Architecture
 
-`buddi/core` has the rules in plain Python: which change is allowed in each status, when a quote expires, how a line is rounded. `accounts`, `catalog` and `quotes` are modules of functions on top of `models.py`.
+`ditou/core` has the rules in plain Python: which change is allowed in each status, when a quote expires, how a line is rounded. `accounts`, `catalog` and `quotes` are modules of functions on top of `models.py`.
 
 These functions follow the same contract:
 
@@ -67,7 +67,7 @@ These functions follow the same contract:
 
 ### Web
 
-`buddi/web` only translates: a route reads the form, calls `accounts`, `catalog` or `quotes`, and returns a page or a redirect. Rules never live in a route or in a template.
+`ditou/web` only translates: a route reads the form, calls `accounts`, `catalog` or `quotes`, and returns a page or a redirect. Rules never live in a route or in a template.
 
 - `Db` uses `scope="function"`, so the transaction ends before the response leaves. The FastAPI default ends it after, and a failed save would look like a success.
 - Routes that need a session take `Me`. Public paths are listed in `PUBLIC` in `tests/web/test_app.py`, and a test tries every other route without a session.
@@ -90,7 +90,7 @@ These functions follow the same contract:
 
 ## Traps
 
-- The project is not installed as a package (`package = false`), and `buddi/` stays at the root on purpose. On the Mac used for development, files inside `.venv` get the hidden flag seconds after they are created, and Python skips hidden `.pth` files, so an editable install stops importing.
+- The project is not installed as a package (`package = false`), and `ditou/` stays at the root on purpose. On the Mac used for development, files inside `.venv` get the hidden flag seconds after they are created, and Python skips hidden `.pth` files, so an editable install stops importing.
 - Python stays on 3.14 while `onnxruntime`, needed for local transcription, has no build for 3.15.
 - On the same Mac, iCloud Drive copies files as `name 2.py` when many change at once, such as when changing branches. Git ignores them, but pytest still runs them.
 - `faster-whisper` 1.2.1 cannot open files with the current PyAV, so `listening.decode` does it.

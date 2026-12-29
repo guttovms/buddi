@@ -11,9 +11,9 @@ from fastapi.routing import iter_route_contexts
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session, sessionmaker
 
-from buddi.accounts import SESSION_LENGTH
-from buddi.web.app import BODY_LIMIT
-from buddi.web.deps import clock
+from ditou.accounts import SESSION_LENGTH
+from ditou.web.app import BODY_LIMIT
+from ditou.web.deps import clock
 from tests.web.conftest import NOW, Office
 
 PUBLIC = {
@@ -70,12 +70,12 @@ def test_the_log_does_not_have_the_code_of_the_link(
 ) -> None:
     _, code = office.sent()
 
-    with caplog.at_level(logging.INFO, "buddi.access"):
+    with caplog.at_level(logging.INFO, "ditou.access"):
         visitor.get(f"/o/{code}")
 
     assert "GET /o/{code} 200" in caplog.text
     assert code not in "".join(
-        record.getMessage() for record in caplog.records if record.name == "buddi.access"
+        record.getMessage() for record in caplog.records if record.name == "ditou.access"
     )
 
 
