@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Buddi turns what a tradesperson says into a quote that the customer approves through a link. It is a portfolio project in Python, rebuilt from a Next.js and Supabase version that is only in the history of `main`. Code, commits and README are in English; screens, URLs and the documents in `docs/superpowers` are in pt-BR.
 
-The design is in `docs/superpowers/specs`, and each stage has a plan in `docs/superpowers/plans`. Quotes from speech, with an LLM, are the next stage and do not exist yet.
+The design is in `docs/superpowers/specs`, and each stage has a plan in `docs/superpowers/plans`.
 
 ## Commands
 
@@ -17,6 +17,9 @@ uv run pytest                                   # needs Docker running
 uv run pytest tests/core                        # rules only, without Docker
 uv run pytest tests/test_quotes.py -k revision  # part of one file
 uv run ruff format && uv run ruff check && uv run mypy
+uv run python -m buddi.listening                # downloads the model that hears recordings
+uv run python -m evals.run tuning sonnet        # calls the LLM; `final` only runs on committed code
+uv run python -m evals.report                   # rewrites evals/RESULTS.md from the stored answers
 ```
 
 Copy `.env.example` to `.env` first. Migration commands read it too:
@@ -48,6 +51,18 @@ These functions follow the same contract:
 - `customer_view` returns no version while a revision is open. Hiding the values is its job, not the template's.
 - Quote numbers come from `account.last_quote_number`, in the same transaction, so each account starts at 1 and has no gaps.
 
+### From speech to draft
+
+`listening` (sound to text) → `reading` (text to services, by the LLM) → `core/speech.py` (check by code) → `drafting` (lines to review) → `web/talking.py`.
+
+- The model never receives prices, and it returns only a service code, a quantity and the exact passage. Prices come from the catalog.
+- `check` does not understand meaning. A number that was misheard is in the text and passes, so the transcription is shown before it becomes a draft.
+- A `Suggestion` in doubt comes without the part in doubt. The form already refuses empty fields, and that is what holds the item.
+- `llm.py` has two providers behind `Llm`: `Plan` runs `claude` without tools, and `Api` uses the SDK. `InvalidAnswer` is asked again once, and `Unavailable` is not.
+- The routes in `talking.py` open their own short transactions, so none stays open while a model works.
+- What people say is never stored or logged. `InvalidAnswer` can carry it, so its message stays out of the log.
+- Expected answers in `evals/cases` were approved before the instructions existed. When a model fails, change the instructions and never the answer. Do not adjust anything by looking at the `final` cases.
+
 ### Web
 
 `buddi/web` only translates: a route reads the form, calls `accounts`, `catalog` or `quotes`, and returns a page or a redirect. Rules never live in a route or in a template.
@@ -68,9 +83,13 @@ These functions follow the same contract:
 - A new function in `catalog` or `quotes` that receives `account_id` must be added to `tests/test_isolation.py`. A test fails until it is.
 - `tests/test_concurrency.py` needs separate transactions, so it uses `sessions` and not `db`.
 - Warnings are errors.
+- No test calls an LLM or loads a speech model. `tests/factories.py` has `Model`, which plays one.
+- `RESULTS.md` must be equal to what `evals.report` writes, and a test checks it.
 
 ## Traps
 
 - The project is not installed as a package (`package = false`), and `buddi/` stays at the root on purpose. On the Mac used for development, files inside `.venv` get the hidden flag seconds after they are created, and Python skips hidden `.pth` files, so an editable install stops importing.
 - Python stays on 3.14 while `onnxruntime`, needed for local transcription, has no build for 3.15.
-- Nothing limits password attempts yet. That is required before this goes on the internet.
+- On the same Mac, iCloud Drive copies files as `name 2.py` when many change at once, such as when changing branches. Git ignores them, but pytest still runs them.
+- `faster-whisper` 1.2.1 cannot open files with the current PyAV, so `listening.decode` does it.
+- Nothing limits password attempts or calls to the LLM yet. Both are required before this goes on the internet.
