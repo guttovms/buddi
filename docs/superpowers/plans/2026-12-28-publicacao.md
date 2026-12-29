@@ -13,12 +13,13 @@
 - **Modelo: 50 rascunhos por conta e 500 no total, por dia.** São palpites. O total existe porque criar conta é livre.
 - **O README segue o do Contesta e o do Confirmou:** porquê, quem faz cada passo, resultados com o que eles não mostram, limites e código.
 - **Hospedagem continua fora**, como na especificação.
+- **O nome muda de Buddi para Ditou**, antes do README, das imagens e do vídeo. O nome antigo não dizia nada sobre o que o projeto faz.
 
 ## Tarefas
 
 - [x] **1. Limites** (`limits`). Testes: a última tentativa permitida e a primeira negada; volta depois do prazo; entrar zera a contagem; tentativas simultâneas; o modelo não é chamado depois do limite.
-- [ ] **2. Licença MIT** e licença da fonte.
-- [ ] **3. Imagens** das telas, em modo claro e escuro, com dados fictícios.
-- [ ] **4. README** em inglês.
+- [x] **2. Licença MIT** e licença da fonte.
+- [x] **3. Imagens** das telas, em modo claro e escuro, com dados fictícios.
+- [x] **4. README** em inglês.
 - [ ] **5. Vídeo** com legendas, em português e em inglês.
 - [ ] **6. Revisão:** seguir o README em uma cópia limpa e conferir cada afirmação dele.
